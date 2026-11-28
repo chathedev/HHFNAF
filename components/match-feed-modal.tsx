@@ -1972,12 +1972,12 @@ export function MatchFeedModal({
               )}
               {periodKeys.map((period) => (
                 <section key={period}>
-                  {/* Period header */}
-                  <div className="sticky top-0 z-10 bg-emerald-50/90 backdrop-blur-sm border-y border-emerald-100/70 py-1.5">
+                  {/* Period header: above the rows while scrolling (the rows' time column is z-10). */}
+                  <div className="sticky top-0 z-30 bg-emerald-50/90 backdrop-blur-sm border-y border-emerald-100/70 py-1.5">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700/70 text-center">{getPeriodLabel(period)}</p>
                   </div>
-                  {/* Two-column timeline */}
-                  <div className="relative px-2 sm:px-4">
+                  {/* Two-column timeline. isolate keeps the rows' z-indexes inside, under the header. */}
+                  <div className="relative isolate px-2 sm:px-4">
                     {/* Center vertical line */}
                     <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-emerald-100 -translate-x-1/2" />
                     <ul>
