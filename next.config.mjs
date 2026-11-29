@@ -9,7 +9,7 @@ const nextConfig = {
   reactStrictMode: false,
   // `next dev` (staging) served under the lyrnet-only names from staging-site, e.g.
   // www.staging.harnosandshf.se. Only affects the dev server; production ignores it.
-  allowedDevOrigins: ['*.staging.harnosandshf.se', '10.44.0.11'],
+  allowedDevOrigins: ['*.staging.harnosandshf.se', 'www-staging.harnosandshf.se', '10.44.0.11'],
   typescript: {
     ignoreBuildErrors: true,
   },

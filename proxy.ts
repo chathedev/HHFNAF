@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server"
 import { OM_OSS_PUBLIC, isPublicHost } from "@/lib/om-oss"
+
+const OM_OSS_404 = `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Sidan hittades inte | Härnösands HF</title><style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#fff;color:#111;display:grid;place-items:center;min-height:100vh;text-align:center;padding:16px}h1{font-size:2rem;margin:0 0 8px}p{color:#555;margin:0 0 24px}a{display:inline-block;background:#f97316;color:#fff;text-decoration:none;font-weight:600;padding:10px 20px;border-radius:3px}</style></head><body><main><h1>Sidan hittades inte</h1><p>Sidan du letar efter finns inte.</p><a href="/">Till startsidan</a></main></body></html>`
 import type { NextRequest } from "next/server"
 
 import { getClubTeamsWithSource } from "@/lib/club-teams"
@@ -56,11 +58,12 @@ export async function proxy(request: NextRequest) {
   // rendering starts (the page itself streams, so a notFound() there would answer 200).
   if (!OM_OSS_PUBLIC && (pathname === "/om-oss" || pathname.startsWith("/om-oss/"))) {
     if (isPublicHost(request.headers.get("x-forwarded-host") || request.headers.get("host"))) {
-      // nextUrl keeps the internal origin (request.url is https behind the proxy and would be
-      // fetched over the network, which failed with a 500 in production).
-      const hidden = request.nextUrl.clone()
-      hidden.pathname = "/__om-oss-ej-publik"
-      return NextResponse.rewrite(hidden, { status: 404 })
+      // A plain 404 straight from the proxy. A rewrite to a missing route was fetched over
+      // https://localhost behind the production proxy and failed with a 500.
+      return new NextResponse(OM_OSS_404, {
+        status: 404,
+        headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" },
+      })
     }
   }
 
