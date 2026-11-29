@@ -147,7 +147,7 @@ export default function TeamPageClient({
           <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 pb-20 pt-40 text-center text-white md:px-6 md:pb-24 md:pt-44">
             <Link
               href="/lag"
-              className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.35em] text-emerald-600 shadow transition hover:bg-emerald-50"
+              className="mb-6 inline-flex items-center gap-2 rounded-[3px] bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.35em] text-emerald-600 shadow transition hover:bg-emerald-50"
             >
               Tillbaka till alla lag
             </Link>
@@ -187,7 +187,7 @@ export default function TeamPageClient({
                     href={team.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald-200 bg-white px-3 py-1 text-xs font-semibold text-emerald-700 transition hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-600"
+                    className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-[3px] border border-emerald-200 bg-white px-3 py-1 text-xs font-semibold text-emerald-700 transition hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-600"
                   >
                     Öppna laget.se
                   </Link>
@@ -203,7 +203,7 @@ export default function TeamPageClient({
                     href={team.instagramLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald-200 bg-white px-3 py-1 text-xs font-semibold text-emerald-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-600"
+                    className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-[3px] border border-emerald-200 bg-white px-3 py-1 text-xs font-semibold text-emerald-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-600"
                   >
                     Följ laget
                   </Link>
@@ -216,7 +216,7 @@ export default function TeamPageClient({
                 <p className="text-sm font-semibold uppercase tracking-[0.3em] text-orange-600">Kontakt</p>
                 <Link
                   href="/kontakt"
-                  className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-orange-600 transition hover:border-orange-300 hover:bg-orange-50 hover:text-orange-500"
+                  className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-[3px] border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-orange-600 transition hover:border-orange-300 hover:bg-orange-50 hover:text-orange-500"
                 >
                   Kontakta föreningen
                 </Link>

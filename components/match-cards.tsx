@@ -345,7 +345,7 @@ export default function MatchCards() {
                               href={match.playUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-orange-600"
+                              className="inline-flex items-center gap-1.5 rounded-[3px] bg-orange-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-orange-600"
                             >
                               Se match
                             </a>

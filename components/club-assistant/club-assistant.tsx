@@ -727,7 +727,7 @@ export function ClubAssistant() {
                   type="button"
                   onClick={jumpToLatest}
                   aria-label="Till senaste svaret"
-                  className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-zinc-200 bg-white/95 px-3.5 py-2 text-[13px] font-medium text-zinc-800 shadow-[0_6px_20px_-6px_rgba(0,0,0,0.25)] backdrop-blur transition-colors hover:border-green-600 hover:text-green-800"
+                  className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-[3px] border border-zinc-200 bg-white/95 px-3.5 py-2 text-[13px] font-medium text-zinc-800 shadow-[0_6px_20px_-6px_rgba(0,0,0,0.25)] backdrop-blur transition-colors hover:border-green-600 hover:text-green-800"
                 >
                   <ArrowDown className="h-4 w-4" />
                   {typingId ? "Till svaret" : null}

@@ -223,7 +223,7 @@ export default function Partners({ partners }: PartnersProps) {
             </p>
             <Link
               href="/kontakt"
-              className="inline-flex items-center px-8 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition-colors duration-300 shadow-lg hover:shadow-xl"
+              className="inline-flex items-center px-8 py-3 bg-white text-blue-600 font-semibold rounded-[3px] hover:bg-blue-50 transition-colors duration-300 shadow-lg hover:shadow-xl"
             >
               Kontakta oss
               <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

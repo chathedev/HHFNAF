@@ -94,6 +94,7 @@ function Header() {
     { name: "Matcher", href: "/matcher" },
     { name: "Tabeller", href: "/tabeller" },
     { name: "Scout", href: "/scout" },
+    { name: "Om oss", href: "/om-oss" },
     { name: "Kontakt", href: "/kontakt" },
   ]
   // /scout has sub pages (teams, match previews); keep its link active on all of them.
@@ -147,7 +148,7 @@ function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative text-base font-medium py-2 group transition-colors duration-300
+                className={`relative whitespace-nowrap text-base font-medium py-2 group transition-colors duration-300
                   ${isActive(link.href) ? "text-orange-500" : "text-white hover:text-gray-300"}
                 `}
               >
@@ -164,7 +165,7 @@ function Header() {
                 href={SHOP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 rounded-md border border-emerald-300/25 bg-emerald-400 px-4 py-2 text-sm font-semibold text-black shadow-[0_10px_30px_rgba(74,222,128,0.18)] transition hover:bg-emerald-300"
+                className="inline-flex items-center gap-3 rounded-[3px] border border-emerald-300/25 bg-emerald-400 px-4 py-2 text-sm font-semibold text-black shadow-[0_10px_30px_rgba(74,222,128,0.18)] transition hover:bg-emerald-300"
               >
                 <ShoppingBag className="h-4 w-4" />
                 <span>Butik</span>
@@ -175,7 +176,7 @@ function Header() {
             ) : (
               <span
                 aria-disabled="true"
-                className="inline-flex items-center gap-3 rounded-md border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white/35 cursor-not-allowed"
+                className="inline-flex items-center gap-3 rounded-[3px] border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white/35 cursor-not-allowed"
               >
                 <ShoppingBag className="h-4 w-4" />
                 <span>Butik</span>
@@ -209,7 +210,7 @@ function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative text-lg font-medium py-3 px-4 rounded-lg transition-all duration-200
+                  className={`relative text-lg font-medium py-3 px-4 rounded-[3px] transition-all duration-200
                     ${
                       isActive(link.href)
                         ? "text-orange-500 bg-orange-500/10"
@@ -228,7 +229,7 @@ function Header() {
                 href={SHOP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 flex items-center gap-3 rounded-lg border border-emerald-400/20 bg-emerald-400 px-4 py-4 text-black shadow-[0_14px_40px_rgba(74,222,128,0.14)] transition hover:bg-emerald-300"
+                className="mt-4 flex items-center gap-3 rounded-[3px] border border-emerald-400/20 bg-emerald-400 px-4 py-4 text-black shadow-[0_14px_40px_rgba(74,222,128,0.14)] transition hover:bg-emerald-300"
                 onClick={() => setIsMenuOpen(false)}
               >
                 <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-black/10">

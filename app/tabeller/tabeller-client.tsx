@@ -221,7 +221,7 @@ export function TabellerClient({
               <button
                 key={f.value}
                 onClick={() => setCategoryFilter(f.value)}
-                className={`rounded-xl px-3 py-2 text-xs font-semibold uppercase tracking-wider transition ${
+                className={`rounded-[3px] px-3 py-2 text-xs font-semibold uppercase tracking-wider transition ${
                   categoryFilter === f.value
                     ? "bg-slate-950 text-white"
                     : "text-slate-600 hover:bg-slate-100"

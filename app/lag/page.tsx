@@ -99,7 +99,7 @@ export default async function LagPage() {
                             </div>
                           )}
                           <div className="absolute inset-0 flex items-center justify-center bg-emerald-800/85 opacity-0 transition group-hover:opacity-100">
-                            <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.35em] text-emerald-700 shadow">
+                            <span className="inline-flex items-center gap-2 rounded-[3px] bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.35em] text-emerald-700 shadow">
                               Visa lag →
                             </span>
                           </div>
@@ -112,7 +112,7 @@ export default async function LagPage() {
                             {team.displayName}
                           </h3>
                           {team.link && (
-                            <span className="inline-flex w-full items-center justify-center rounded-full bg-emerald-600 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-white">
+                            <span className="inline-flex w-full items-center justify-center rounded-[3px] bg-emerald-600 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-white">
                               Till laget.se
                             </span>
                           )}
@@ -173,7 +173,7 @@ export default async function LagPage() {
               <div className="mt-8 text-center">
                 <Button
                   asChild
-                  className="rounded-full bg-orange-500 px-8 py-3 text-sm font-semibold text-white transition hover:bg-orange-600"
+                  className="rounded-[3px] bg-orange-500 px-8 py-3 text-sm font-semibold text-white transition hover:bg-orange-600"
                 >
                   <Link href="/kontakt">Kontakta oss</Link>
                 </Button>

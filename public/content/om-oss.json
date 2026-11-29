@@ -1,0 +1,243 @@
+{
+  "hero": {
+    "eyebrow": "Om oss",
+    "title": "En förening. Alla som älskar handboll i Härnösand.",
+    "lead": "Härnösands Handbollsförening samlar flickor och pojkar, damer och herrar under ett och samma tak. Från handbollsfritids för de minsta till seniorlag, med hemmaplan i Öbacka SportCenter.",
+    "image": "/hero/hhf-forsvar.webp",
+    "imageMobile": "/hero/hhf-forsvar-mobil.webp",
+    "alt": "Härnösands HF i försvar under en hemmamatch",
+    "credit": "Härnösands HF"
+  },
+  "intro": {
+    "title": "Tillsammans sedan 2024",
+    "paragraphs": [
+      "Härnösands HF är sedan 2024 föreningen för all handboll i Härnösand. Då gick Härnösands Handbollsklubb, som drev flick- och damhandbollen, och Brännans HF, som drev pojk- och herrhandbollen, samman under ett nytt namn. Därför står det Tillsammans sedan 2024 i vårt klubbmärke.",
+      "Idag har vi lag i nästan varje åldersklass, från handbollsfritids och teknikskola till A-lag för både damer och herrar. Allt bärs upp av ideella ledare, tränare, föräldrar och funktionärer som lägger sin fritid på att barn, ungdomar och vuxna ska få spela handboll.",
+      "Lagens träningar, kallelser, truppar och nyheter hittar du på laget.se. Här på hemsidan finns matcher, resultat och tabeller för alla våra lag."
+    ],
+    "lagetUrl": "https://www.laget.se/HarnosandsHF",
+    "lagetLabel": "Föreningen på laget.se"
+  },
+  "stats": {
+    "activeMembers": "350+",
+    "activeLabel": "spelare i lagen",
+    "foundedYear": 2024,
+    "foundedLabel": "tillsammans sedan",
+    "kids": "160+",
+    "kidsLabel": "barn i handbollsfritids",
+    "note": "Spelare räknade ur lagens trupper på laget.se och matchprotokollen i Profixio för säsongen 2026/27, november 2026."
+  },
+  "history": {
+    "title": "Två klubbar, en historia",
+    "lead": "Handbollen i Härnösand har vuxit fram i två miljöer, flick- och damhandbollen i Härnösands HK och pojk- och herrhandbollen i Brännan, som idag är en förening. Här är några av stegen på vägen.",
+    "milestones": [
+      {
+        "year": "1980-talet",
+        "title": "Brännan i Svenska cupen",
+        "text": "Herrhandbollen i Brännan, då i Brännans IF, tar sig in i Svenska cupen och slår bland annat Umeå IK med 19–18 säsongen 1989/90."
+      },
+      {
+        "year": "2000-talet",
+        "title": "Division 1 och en juniorlandslagsspelare",
+        "text": "Brännans IF:s herrar spelar i division 1, bland annat säsongen 2007/08. Här börjar också Per Ögren spela handboll, senare i IFK Ystad, HK Malmö och juniorlandslaget."
+      },
+      {
+        "year": "2012/13",
+        "title": "Allsvenskan för damerna",
+        "text": "Härnösands HK:s damer spelar en säsong i Allsvenskan, då landets näst högsta serie."
+      },
+      {
+        "year": "2022/23",
+        "title": "Seriesegrare och åter i division 1",
+        "text": "Damerna vinner sin serie och spelar division 1 Norra säsongen efter. Året därpå vinner flickorna i F14 och F16 sina serier."
+      },
+      {
+        "year": "2024",
+        "title": "Härnösands HF tar form",
+        "text": "På ett extra årsmöte den 14 mars öppnar Härnösands HK föreningen för pojkar och herrar och välkomnar Brännans HF:s medlemmar. Årsmötet den 29 maj antar namnet Härnösands Handbollsförening och nya stadgar."
+      },
+      {
+        "year": "Idag",
+        "title": "En förening för alla",
+        "text": "Lag i nästan varje åldersklass, egna cuper som Härnö Höstcup och Härnö Handbollsfest, och hemmamatcher på Öbacka SportCenter."
+      }
+    ]
+  },
+  "values": {
+    "title": "Det här står vi för",
+    "lead": "Vår vision är att föreningen ska kännetecknas av respekt för människor och att alla ska känna sig trygga och trivas i föreningens gemenskap. Orden i det gamla HHK-märket, glädje, gemenskap, utveckling och ansvar, bär vi med oss.",
+    "items": [
+      {
+        "title": "Glädje",
+        "text": "Handboll ska vara roligt. Vi vill att alla längtar till nästa träning, oavsett nivå, ålder eller resultat på tavlan."
+      },
+      {
+        "title": "Gemenskap",
+        "text": "Vi är ett lag på och utanför planen. Vi välkomnar nya spelare, hejar på varandras lag och applåderar även motståndarnas fina prestationer."
+      },
+      {
+        "title": "Utveckling",
+        "text": "Varje spelare, ledare och domare ska få växa i sin takt. Vi fokuserar på glädje och lärande före resultat, särskilt i de yngre åldrarna."
+      },
+      {
+        "title": "Ansvar",
+        "text": "Vi tar ansvar för varandra, för föreningen och för hur vi uppträder. Ledare och föräldrar är förebilder, i hallen och på läktaren."
+      }
+    ],
+    "draftNote": "Utkast: styrelsen fastställer värdegrunden"
+  },
+  "safety": {
+    "title": "Trygg handboll för alla",
+    "lead": "Alla som är med i Härnösands HF ska känna sig trygga. Svensk Handboll har nolltolerans mot alla former av kränkande särbehandling, och vi följer förbundets arbete för en trygg idrott och vår egen policy mot kränkande särbehandling.",
+    "items": [
+      {
+        "title": "Utdrag ur belastningsregistret",
+        "text": "Riksidrottsförbundets och Svensk Handbolls regler kräver att ledare med direkt och regelbunden kontakt med barn och ungdomar visar utdrag ur belastningsregistret.",
+        "url": "https://www.svenskhandboll.se/handboll-i-sverige/trygg-handboll/registerutdrag"
+      },
+      {
+        "title": "Policy mot kränkande särbehandling",
+        "text": "Vår policy beskriver hur vi förebygger kränkningar och hur vi agerar om något händer.",
+        "url": "https://www.laget.se/HarnosandsHF/Document/Download/1131813/11319453"
+      },
+      {
+        "title": "Matchvärd vid hemmamatcher",
+        "text": "Vid varje hemmamatch i serien finns en matchvärd i väst som ser till att stämningen är god för spelare, domare och publik.",
+        "url": "https://www.svenskhandboll.se/schysstmatch"
+      },
+      {
+        "title": "Barnets rätt i idrotten",
+        "text": "Barnkonventionen är svensk lag. I vår barn- och ungdomsverksamhet kommer barnets bästa först.",
+        "url": "https://www.rf.se/rf-arbetar-med/barn--och-ungdomsidrott/barnkonventionen-som-lag"
+      }
+    ],
+    "contact": {
+      "role": "Har du sett eller upplevt något?",
+      "name": "Prata med en ledare du litar på, eller mejla styrelsen. Du kan också vända dig till Svensk Handboll.",
+      "email": "kontakt@harnosandshf.se",
+      "url": "https://www.svenskhandboll.se/trygghandboll",
+      "urlLabel": "Svensk Handbolls Trygg handboll"
+    },
+    "draftNote": "Utkast: styrelsen bekräftar rutinerna"
+  },
+  "policies": {
+    "title": "Policys och riktlinjer",
+    "lead": "Riktlinjerna gäller alla i föreningen: spelare, ledare, föräldrar och styrelse. Dokumenten öppnas på laget.se.",
+    "items": [
+      {
+        "title": "Code of Conduct för föräldrar",
+        "text": "Handboll med stil: så stöttar du ditt barn, laget och domaren före, under och efter matchen.",
+        "url": "https://www.laget.se/HarnosandsHF/Document/Download/1131813/11319448"
+      },
+      {
+        "title": "Code of Conduct för ledare",
+        "text": "Vad vi förväntar oss av våra ledare och tränare: förebilder som gör handbollen rolig för alla.",
+        "url": "https://www.laget.se/HarnosandsHF/Document/Download/1131813/11319449"
+      },
+      {
+        "title": "Code of Conduct för spelare",
+        "text": "Kamratskap, glädje och respekt för lagkamrater, motståndare och domare.",
+        "url": "https://www.laget.se/HarnosandsHF/Document/Download/1131813/11319450"
+      },
+      {
+        "title": "Kränkande särbehandling",
+        "text": "Föreningens vision och hur vi förebygger och hanterar kränkningar.",
+        "url": "https://www.laget.se/HarnosandsHF/Document/Download/1131813/11319453"
+      },
+      {
+        "title": "Drogpolicy",
+        "text": "Inga droger i föreningens verksamhet, ingen alkohol i klubbkläder och ingen tobak för spelare under 18 år.",
+        "url": "https://www.laget.se/HarnosandsHF/Document/Download/1131813/11319451"
+      },
+      {
+        "title": "Trafik- och resepolicy",
+        "text": "Så reser vi säkert till och från matcher och cuper i föreningens regi.",
+        "url": "https://www.laget.se/HarnosandsHF/Document/Download/1131813/11319455"
+      },
+      {
+        "title": "Ekonomipolicy",
+        "text": "Föreningens pengar är gemensamma. Så hanteras lagkassor och ekonomi.",
+        "url": "https://www.laget.se/HarnosandsHF/Document/Download/1131813/11319452"
+      },
+      {
+        "title": "Sponsring och arbetsinsatser",
+        "text": "Hur sponsorintäkter fördelas mellan förening och lag och vilka samarbeten vi tackar nej till.",
+        "url": "https://www.laget.se/HarnosandsHF/Document/Download/1131813/11319454"
+      }
+    ]
+  },
+  "board": {
+    "title": "Styrelsen",
+    "lead": "Styrelsen väljs på årsmötet och leder föreningen mellan årsmötena. Vi träffas en gång i månaden utom i juli.",
+    "members": [
+      {
+        "role": "Ordförande",
+        "name": "Anette Norberg",
+        "phone": "070-390 11 15"
+      },
+      {
+        "role": "Vice ordförande",
+        "name": "Emil Westerlind",
+        "phone": "073-502 97 17"
+      },
+      {
+        "role": "Sportsligt ansvarig",
+        "name": "Jonas Wessling",
+        "phone": "073-270 45 55"
+      },
+      {
+        "role": "Arbetsinsatsansvarig",
+        "name": "Magnus Dahlgren",
+        "phone": "073-532 45 13"
+      },
+      {
+        "role": "Ledamot",
+        "name": "Johanna Ullsten",
+        "phone": "076-769 87 41"
+      },
+      {
+        "role": "Ledamot",
+        "name": "Linda Kallin",
+        "phone": "070-637 47 70"
+      },
+      {
+        "role": "Ledamot",
+        "name": "Stefan Brattfeldt",
+        "phone": "070-548 73 84"
+      }
+    ],
+    "note": "Vill du nå styrelsen? Mejla kontakt@harnosandshf.se så hamnar ditt ärende rätt."
+  },
+  "contact": {
+    "title": "Hitta och kontakta oss",
+    "postalAddress": [
+      "Härnösands Handbollsförening",
+      "Öbacka SportCenter",
+      "Brännavägen 160",
+      "871 62 Härnösand"
+    ],
+    "visitingAddress": [
+      "Öbacka SportCenter",
+      "Brännavägen 160, Härnösand"
+    ],
+    "orgNr": "888000-3713",
+    "emails": [
+      {
+        "label": "Allmänna frågor och styrelsen",
+        "email": "kontakt@harnosandshf.se"
+      },
+      {
+        "label": "Sport och träning",
+        "email": "sport@harnosandshf.se"
+      },
+      {
+        "label": "Ekonomi och fakturor",
+        "email": "ekonomi@harnosandshf.se"
+      }
+    ],
+    "instagram": "https://www.instagram.com/harnosandshf/",
+    "facebook": "https://www.facebook.com/harnosandshf",
+    "swish": "123 651 15 47",
+    "bankgiro": "5686-0463"
+  }
+}

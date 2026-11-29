@@ -99,7 +99,7 @@ function PartnersPageContent({ partners }: PartnersPageContentProps) {
                             </ul>
                           )}
                           {partner.linkUrl && (
-                            <Button asChild size="sm" className="mt-auto rounded-full bg-orange-500 hover:bg-orange-600 text-white text-xs">
+                            <Button asChild size="sm" className="mt-auto rounded-[3px] bg-orange-500 hover:bg-orange-600 text-white text-xs">
                               <Link href={partner.linkUrl} target="_blank" rel="noopener noreferrer">
                                 Besök hemsida
                               </Link>
@@ -121,7 +121,7 @@ function PartnersPageContent({ partners }: PartnersPageContentProps) {
             </p>
             <Link
               href="/kontakt"
-              className="bg-orange-500 hover:bg-orange-600 text-white px-10 py-4 rounded-full text-lg font-semibold shadow-lg transition-transform transform hover:scale-105"
+              className="bg-orange-500 hover:bg-orange-600 text-white px-10 py-4 rounded-[3px] text-lg font-semibold shadow-lg transition-transform transform hover:scale-105"
             >
               Kontakta oss för mer information
             </Link>

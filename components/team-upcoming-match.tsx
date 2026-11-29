@@ -433,7 +433,7 @@ export function TeamUpcomingMatch({ teamLabels }: TeamUpcomingMatchProps) {
               href={nextMatch.playUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-[3px] transition-colors"
               title={getMatchWatchLabel(status)}
             >
               <img

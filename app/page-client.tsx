@@ -1063,7 +1063,7 @@ export function HomePageClient({ initialData }: { initialData?: EnhancedMatchDat
                   className={`${isPinkTheme
                     ? "bg-pink-500 hover:bg-pink-600 focus:ring-pink-300 shadow-pink-500/25"
                     : "bg-orange-500 hover:bg-orange-600 focus:ring-orange-300"
-                    } text-white px-6 sm:px-10 py-3 sm:py-4 rounded-md text-base sm:text-lg font-semibold shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl focus:outline-none focus:ring-4 w-full sm:w-auto`}
+                    } text-white px-6 sm:px-10 py-3 sm:py-4 rounded-[3px] text-base sm:text-lg font-semibold shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl focus:outline-none focus:ring-4 w-full sm:w-auto`}
                 >
                   <Link href={content.hero.button1Link}>
                     <span
@@ -1082,7 +1082,7 @@ export function HomePageClient({ initialData }: { initialData?: EnhancedMatchDat
                   className={`${isPinkTheme
                     ? "bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-300 shadow-emerald-500/25"
                     : "bg-green-700 hover:bg-green-800 focus:ring-green-300"
-                    } text-white px-6 sm:px-10 py-3 sm:py-4 rounded-md text-base sm:text-lg font-semibold shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl focus:outline-none focus:ring-4 w-full sm:w-auto`}
+                    } text-white px-6 sm:px-10 py-3 sm:py-4 rounded-[3px] text-base sm:text-lg font-semibold shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl focus:outline-none focus:ring-4 w-full sm:w-auto`}
                 >
                   <Link href={content.hero.button2Link}>
                     <span
@@ -1407,7 +1407,7 @@ export function HomePageClient({ initialData }: { initialData?: EnhancedMatchDat
                   <div className="flex flex-wrap gap-4">
                     <Link
                       href={content.aboutClub.button1Link}
-                      className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-md font-medium transition-colors"
+                      className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-[3px] font-medium transition-colors"
                     >
                       <span
                         {...(isEditorMode && {
@@ -1420,7 +1420,7 @@ export function HomePageClient({ initialData }: { initialData?: EnhancedMatchDat
                     </Link>
                     <Link
                       href={content.aboutClub.button2Link}
-                      className="bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 px-6 py-2 rounded-md font-medium transition-colors"
+                      className="bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 px-6 py-2 rounded-[3px] font-medium transition-colors"
                     >
                       <span
                         {...(isEditorMode && {
@@ -1563,7 +1563,7 @@ export function HomePageClient({ initialData }: { initialData?: EnhancedMatchDat
                 <div className="flex flex-col sm:flex-row justify-center gap-4">
                   <Link
                     href="/kontakt"
-                    className="bg-orange-500 hover:bg-orange-600 text-white px-10 py-4 rounded-full text-lg font-semibold shadow-lg transition-transform transform hover:scale-105"
+                    className="bg-orange-500 hover:bg-orange-600 text-white px-10 py-4 rounded-[3px] text-lg font-semibold shadow-lg transition-transform transform hover:scale-105"
                   >
                     Kontakta oss för mer information
                   </Link>
@@ -1579,13 +1579,13 @@ export function HomePageClient({ initialData }: { initialData?: EnhancedMatchDat
                 <div className="flex flex-col sm:flex-row justify-center gap-6">
                   <Button
                     asChild
-                    className="bg-orange-500 hover:bg-orange-600 text-white px-10 py-4 rounded-md text-lg font-semibold shadow-lg transition-transform duration-300 hover:scale-105"
+                    className="bg-orange-500 hover:bg-orange-600 text-white px-10 py-4 rounded-[3px] text-lg font-semibold shadow-lg transition-transform duration-300 hover:scale-105"
                   >
                     <Link href="/kontakt">Börja Träna</Link>
                   </Button>
                   <Button
                     asChild
-                    className="bg-green-700 hover:bg-green-800 text-white px-10 py-4 rounded-md text-lg font-semibold shadow-lg transition-transform duration-300 hover:scale-105"
+                    className="bg-green-700 hover:bg-green-800 text-white px-10 py-4 rounded-[3px] text-lg font-semibold shadow-lg transition-transform duration-300 hover:scale-105"
                   >
                     <Link href="/kontakt">Bli en del av föreningen</Link>
                   </Button>

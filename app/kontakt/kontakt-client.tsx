@@ -293,7 +293,7 @@ export default function KontaktClient({ content }: { content: any }) {
                   <Button
                     type="submit"
                     disabled={formStatus === "loading"}
-                    className="w-full md:w-auto bg-orange-500 hover:bg-orange-600 text-white px-8 h-12 rounded-lg text-base font-semibold transition-colors inline-flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full md:w-auto bg-orange-500 hover:bg-orange-600 text-white px-8 h-12 rounded-[3px] text-base font-semibold transition-colors inline-flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {formStatus === "loading" ? (
                       <>

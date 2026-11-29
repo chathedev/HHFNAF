@@ -329,7 +329,7 @@ export function InstagramFeed() {
                   href={selectedPost.permalink || `https://www.instagram.com/${username}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center rounded-md bg-pink-600 px-4 py-2 text-sm font-semibold text-white hover:bg-pink-700 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center rounded-[3px] bg-pink-600 px-4 py-2 text-sm font-semibold text-white hover:bg-pink-700 sm:w-auto"
                 >
                   Visa på Instagram
                 </Link>

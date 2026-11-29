@@ -340,7 +340,7 @@ export function CompactCupSchedule({
                                       href={playUrl}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="inline-flex items-center gap-1 rounded-md border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:border-slate-900 hover:text-slate-950"
+                                      className="inline-flex items-center gap-1 rounded-[3px] border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:border-slate-900 hover:text-slate-950"
                                     >
                                       <Play className="h-3.5 w-3.5" />
                                       {getMatchWatchLabel(status)}
@@ -373,7 +373,7 @@ export function CompactCupSchedule({
                       <button
                         type="button"
                         onClick={() => setExpandedDates((previous) => ({ ...previous, [dateBucket.key]: true }))}
-                        className="inline-flex items-center justify-center rounded-md border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 transition hover:border-slate-900 hover:text-slate-950"
+                        className="inline-flex items-center justify-center rounded-[3px] border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 transition hover:border-slate-900 hover:text-slate-950"
                       >
                         Visa hela cupdagen
                       </button>

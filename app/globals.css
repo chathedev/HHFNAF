@@ -78,6 +78,14 @@ body {
   overflow-x: hidden;
   max-width: 100vw;
 }
+/* clip instead of hidden where supported: still no sideways scroll, but html/body no longer
+   become scroll containers, so position: sticky works (the Om oss section bar, /matcher). */
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
 
 /* Recharts (HHF Scout charts): its ResponsiveContainer sizes the chart inside a 0x0
    wrapper, so the global `* { max-width: 100% }` below would clamp every chart to 0 px.
