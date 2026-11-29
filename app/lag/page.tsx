@@ -17,6 +17,21 @@ import { Card } from "@/components/ui/card"
 
 const CATEGORY_ORDER = ["Dam", "Herr", "Övrigt"]
 
+// Team photos in /HarnosandsHF/Lagfoto-2026/ have 640 px webp thumbnails with ASCII names in
+// thumbs/ (harnosands-hf-f2010.webp). Anything else is used as it is.
+const LAGFOTO_DIR = "/HarnosandsHF/Lagfoto-2026/"
+const teamThumb = (src: string) => {
+  if (!src.startsWith(LAGFOTO_DIR)) return src
+  const file = decodeURIComponent(src.slice(LAGFOTO_DIR.length)).replace(/\.jpe?g$/i, "")
+  const slug = file
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")
+  return `${LAGFOTO_DIR}thumbs/${slug}.webp`
+}
+
 export default async function LagPage() {
   const teams = await getClubTeams()
   const totalTeams = teams.length
@@ -81,14 +96,14 @@ export default async function LagPage() {
                       <Card className="relative overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition group-hover:-translate-y-1 group-hover:border-emerald-300 group-hover:shadow-lg h-full">
                         <div className="relative h-36 w-full overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100">
                           {team.heroImage && team.heroImage !== "/placeholder.jpg" ? (
-                            <div
-                              className="h-full w-full transition group-hover:scale-[1.02]"
-                              style={{
-                                backgroundImage: `url(${team.heroImage})`,
-                                backgroundSize: "cover",
-                                backgroundPosition: "center top",
-                                backgroundRepeat: "no-repeat",
-                              }}
+                            // A small webp thumbnail, loaded lazily: the grid used to fetch every
+                            // full-size team photo (19 x ~140 kB) at once as CSS backgrounds.
+                            <img
+                              src={teamThumb(team.heroImage)}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                              className="h-full w-full object-cover object-top transition group-hover:scale-[1.02]"
                               aria-hidden
                             />
                           ) : (
