@@ -56,7 +56,11 @@ export async function proxy(request: NextRequest) {
   // rendering starts (the page itself streams, so a notFound() there would answer 200).
   if (!OM_OSS_PUBLIC && (pathname === "/om-oss" || pathname.startsWith("/om-oss/"))) {
     if (isPublicHost(request.headers.get("x-forwarded-host") || request.headers.get("host"))) {
-      return NextResponse.rewrite(new URL("/__om-oss-ej-publik", request.url), { status: 404 })
+      // nextUrl keeps the internal origin (request.url is https behind the proxy and would be
+      // fetched over the network, which failed with a 500 in production).
+      const hidden = request.nextUrl.clone()
+      hidden.pathname = "/__om-oss-ej-publik"
+      return NextResponse.rewrite(hidden, { status: 404 })
     }
   }
 
