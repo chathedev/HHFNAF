@@ -11,7 +11,6 @@ export async function GET() {
     { url: "/", priority: "1.0", changefreq: "daily" },
     { url: "/lag", priority: "0.8", changefreq: "weekly" },
     { url: "/matcher", priority: "0.8", changefreq: "daily" },
-    { url: "/om-oss", priority: "0.7", changefreq: "monthly" },
     { url: "/kontakt", priority: "0.7", changefreq: "monthly" },
     { url: "/tabeller", priority: "0.7", changefreq: "daily" },
     { url: "/scout", priority: "0.7", changefreq: "daily" },

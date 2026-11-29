@@ -7,6 +7,9 @@ import { ArrowRight, ArrowUpRight, FileText, Mail, MapPin, Phone } from "lucide-
 import { Header } from "@/components/header"
 import Footer from "@/components/footer"
 import { getClubTeams } from "@/lib/club-teams"
+import { headers } from "next/headers"
+import { notFound } from "next/navigation"
+import { OM_OSS_PUBLIC, isPublicHost } from "@/lib/om-oss"
 import { AboutNav } from "./about-nav"
 
 // Om oss: the club in one page, built like the rest of the site (/lag, /kontakt): one white
@@ -14,7 +17,7 @@ import { AboutNav } from "./about-nav"
 // dividers. Texts live in public/content/om-oss.json so the club can change them without code;
 // the numbers (teams, leaders, training sessions per week) follow laget.se live like /lag.
 
-export const revalidate = 300
+export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Om oss",
@@ -90,6 +93,11 @@ function Section({ id, children }: { id: string; children: React.ReactNode }) {
 }
 
 export default async function OmOssPage() {
+  // Not public yet: 404 on harnosandshf.se, visible on staging and the staging share link.
+  if (!OM_OSS_PUBLIC) {
+    const h = await headers()
+    if (isPublicHost(h.get("x-forwarded-host") || h.get("host"))) notFound()
+  }
   const [content, teams] = await Promise.all([getContent(), getClubTeams().catch(() => [])])
   const leaderNames = new Set(teams.flatMap((t) => (t.leaders || []).map((l) => l.name.trim().toLowerCase())))
   const weeklySessions = teams.reduce((sum, t) => sum + (t.trainingPattern || []).length, 0)

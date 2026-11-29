@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "@/components/quiet-link"
+import { useOmOssVisible } from "@/lib/use-om-oss-visible"
 import Image from "@/components/quiet-image"
 import { Menu, X, Instagram, Facebook, ShoppingBag } from "lucide-react"
 import { usePathname } from "next/navigation"
@@ -10,6 +11,7 @@ import { SHOP_URL, useShopStatus } from "@/components/shop-status-provider"
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const showOmOss = useOmOssVisible()
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const { shopVisible } = useShopStatus()
@@ -94,7 +96,7 @@ function Header() {
     { name: "Matcher", href: "/matcher" },
     { name: "Tabeller", href: "/tabeller" },
     { name: "Scout", href: "/scout" },
-    { name: "Om oss", href: "/om-oss" },
+    ...(showOmOss ? [{ name: "Om oss", href: "/om-oss" }] : []),
     { name: "Kontakt", href: "/kontakt" },
   ]
   // /scout has sub pages (teams, match previews); keep its link active on all of them.

@@ -1,10 +1,12 @@
 "use client"
 
 import Link from "@/components/quiet-link"
+import { useOmOssVisible } from "@/lib/use-om-oss-visible"
 import { ArrowUpRight, ShoppingBag } from "lucide-react"
 import { SHOP_URL, useShopStatus } from "@/components/shop-status-provider"
 
 export default function Footer() {
+  const showOmOss = useOmOssVisible()
   const { shopVisible } = useShopStatus()
 
   return (
@@ -81,9 +83,11 @@ export default function Footer() {
               <li>
                 <Link href="/scout" className="text-sm text-white/70 transition hover:text-white">HHF Scout</Link>
               </li>
-              <li>
-                <Link href="/om-oss" className="text-sm text-white/70 transition hover:text-white">Om oss</Link>
-              </li>
+              {showOmOss && (
+                <li>
+                  <Link href="/om-oss" className="text-sm text-white/70 transition hover:text-white">Om oss</Link>
+                </li>
+              )}
               <li>
                 <Link href="/kontakt" className="text-sm text-white/70 transition hover:text-white">Kontakt</Link>
               </li>

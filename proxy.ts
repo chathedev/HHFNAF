@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { OM_OSS_PUBLIC, isPublicHost } from "@/lib/om-oss"
 import type { NextRequest } from "next/server"
 
 import { getClubTeamsWithSource } from "@/lib/club-teams"
@@ -50,6 +51,14 @@ async function teamRoute(request: NextRequest, rawId: string) {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
+
+  // Om oss is not public yet (lib/om-oss.ts): a real 404 on the public site, before any
+  // rendering starts (the page itself streams, so a notFound() there would answer 200).
+  if (!OM_OSS_PUBLIC && (pathname === "/om-oss" || pathname.startsWith("/om-oss/"))) {
+    if (isPublicHost(request.headers.get("x-forwarded-host") || request.headers.get("host"))) {
+      return NextResponse.rewrite(new URL("/__om-oss-ej-publik", request.url), { status: 404 })
+    }
+  }
 
   // ─── Regular site routing ───
   // Allow API routes, static assets, and public pages to pass through
