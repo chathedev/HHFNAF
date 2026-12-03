@@ -118,6 +118,14 @@ export default async function RootLayout({
     <html lang="sv" suppressHydrationWarning data-site-variant={siteVariant}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* iPhone/iPad zoom into a text field on focus and stay zoomed. maximum-scale=1 stops
+            that on iOS only: iOS still lets people pinch-zoom (it ignores the limit for
+            pinch), while Android, where it would block pinch zoom, is left alone. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var n=navigator;if(!(/iP(hone|od|ad)/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1)))return;var c="width=device-width, initial-scale=1, maximum-scale=1";var f=function(){var m=document.querySelectorAll('meta[name="viewport"]');for(var i=0;i<m.length;i++){if(m[i].getAttribute("content")!==c)m[i].setAttribute("content",c)}};f();document.addEventListener("DOMContentLoaded",f);new MutationObserver(f).observe(document.head,{childList:true,subtree:true,attributes:true,attributeFilter:["content"]})}catch(e){}})();`,
+          }}
+        />
         <meta name="theme-color" content={themeColor} />
         <meta name="format-detection" content="telephone=no" />
       </head>

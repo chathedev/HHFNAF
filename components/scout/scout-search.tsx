@@ -3,7 +3,7 @@
 import { withSealed } from "@/components/sealed"
 import Link from "@/components/quiet-link"
 import { useMemo, useState } from "react"
-import { Search } from "lucide-react"
+import { SearchField } from "@/components/ui/search-field"
 
 type IndexEntry = {
   key: string
@@ -86,18 +86,13 @@ export function ScoutSearch({ index, dark = false }: { index: IndexEntry[]; dark
       <label className="sr-only" htmlFor="scout-search">
         Sök lag
       </label>
-      <div className="flex items-center gap-2 border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus-within:border-slate-900">
-        <Search className="h-4 w-4 shrink-0 text-slate-400" aria-hidden />
-        <input
-          id="scout-search"
-          type="search"
-          autoComplete="off"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Sök lag, t.ex. HHF F16 lag 2 eller Sundsvall P16"
-          className="w-full bg-transparent text-sm outline-none placeholder:text-slate-400"
-        />
-      </div>
+      <SearchField
+        id="scout-search"
+        value={query}
+        onValueChange={setQuery}
+        placeholder="Sök lag, t.ex. HHF F16 lag 2 eller Sundsvall P16"
+        className="!border-slate-300"
+      />
       {query.trim().length >= 2 && (
         <div className="absolute left-0 right-0 top-full z-30 mt-1 overflow-hidden border border-slate-300 bg-white text-slate-900 shadow-lg">
           {results.length === 0 ? (

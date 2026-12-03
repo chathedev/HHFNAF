@@ -184,7 +184,79 @@ export function ClubAssistant() {
     }
   }, [hidden, open])
 
-  const teaserVisible = (teaser || hovering) && !open
+  // Typing somewhere else on a phone (search on /matcher, Scout, forms): the launcher and its
+  // hello step aside so they never cover the field, the keyboard or the results. They pop back
+  // the moment the field loses focus (smoothly, see .launcherBack). The hello does not come
+  // back by itself afterwards.
+  const [typingElsewhere, setTypingElsewhere] = useState(false)
+  const [steppedAside, setSteppedAside] = useState(false)
+  useEffect(() => {
+    if (open) {
+      setTypingElsewhere(false)
+      return
+    }
+    const small = window.matchMedia("(pointer: coarse), (max-width: 767px)")
+    const isField = (el: Element | null) =>
+      !!el &&
+      ((el instanceof HTMLInputElement && !/^(checkbox|radio|range|button|submit|reset|color|file|hidden)$/i.test(el.type)) ||
+        el instanceof HTMLTextAreaElement ||
+        el instanceof HTMLSelectElement ||
+        (el instanceof HTMLElement && el.isContentEditable))
+    const onIn = (event: FocusEvent) => {
+      const el = event.target as Element | null
+      if (!small.matches || !isField(el) || el?.closest("[data-hhf-assistant]")) return
+      setTypingElsewhere(true)
+      setSteppedAside(true)
+      setTeaser(false)
+      setHovering(false)
+    }
+    // Back at once, unless focus is moving straight on to another field.
+    const onOut = (event: FocusEvent) => {
+      const next = event.relatedTarget as Element | null
+      if (isField(next) && !next?.closest("[data-hhf-assistant]")) return
+      setTypingElsewhere(false)
+    }
+    const focusedField = () => {
+      const active = document.activeElement
+      return isField(active) && !active?.closest("[data-hhf-assistant]") ? (active as HTMLElement) : null
+    }
+    // iPhone keeps focus in a field when you tap outside it (the keyboard may even stay up),
+    // so focusout never fires. A tap outside the field (and outside its own search box with
+    // the clear button) leaves the field: blur it, which also closes the keyboard.
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType === "mouse" || !small.matches) return
+      const field = focusedField()
+      if (!field) return
+      const target = event.target as Element | null
+      if (!target || isField(target) || field.contains(target)) return
+      const box = field.closest("[data-search-field]")
+      if (box && box.contains(target)) return
+      field.blur()
+      setTypingElsewhere(false)
+    }
+    // Keyboard closed with the field still focused (iOS "hide keyboard", swipe down): the
+    // visible viewport grows back, so the visitor is no longer typing.
+    const vv = window.visualViewport
+    let lastHeight = vv ? vv.height : 0
+    const onViewport = () => {
+      if (!vv) return
+      const grew = vv.height - lastHeight > 120
+      lastHeight = vv.height
+      if (grew && vv.height > window.innerHeight * 0.85) setTypingElsewhere(false)
+    }
+    document.addEventListener("focusin", onIn)
+    document.addEventListener("focusout", onOut)
+    document.addEventListener("pointerdown", onPointerDown, true)
+    vv?.addEventListener("resize", onViewport)
+    return () => {
+      document.removeEventListener("focusin", onIn)
+      document.removeEventListener("focusout", onOut)
+      document.removeEventListener("pointerdown", onPointerDown, true)
+      vv?.removeEventListener("resize", onViewport)
+    }
+  }, [open])
+
+  const teaserVisible = (teaser || hovering) && !open && !typingElsewhere
 
   // While the hello is out, its example question changes every few seconds.
   useEffect(() => {
@@ -555,7 +627,9 @@ export function ClubAssistant() {
     <>
       {showLauncher ? (
         <div
-          className={`${styles.launcherPos} ${styles.launcherIn}`}
+          data-hhf-assistant=""
+          aria-hidden={typingElsewhere || undefined}
+          className={`${styles.launcherPos} ${typingElsewhere ? styles.launcherAway : steppedAside ? styles.launcherBack : styles.launcherIn}`}
           onMouseEnter={() => {
             if (!canHover) return
             if (hoverTimerRef.current) window.clearTimeout(hoverTimerRef.current)
@@ -628,6 +702,7 @@ export function ClubAssistant() {
       {open ? (
         <section
           role="dialog"
+          data-hhf-assistant=""
           aria-modal={isMobile}
           aria-label="HHF-assistenten"
           className={`${styles.panel} ${styles.panelIn}`}

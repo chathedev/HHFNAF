@@ -14,6 +14,23 @@
   animation: launcherIn 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
+/* Stepped aside while the visitor types in a field elsewhere on a phone. */
+.launcherAway {
+  opacity: 0;
+  transform: translateY(18px) scale(0.8);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 160ms ease, transform 200ms ease, visibility 0s linear 200ms;
+}
+
+/* Coming back after the field is left: a soft rise and fade (no bounce), starting at once. */
+.launcherBack {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  transition: opacity 240ms ease-out, transform 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+
 @keyframes launcherIn {
   0% { opacity: 0; transform: translateY(14px) scale(0.6); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -297,6 +314,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .launcherAway,
+  .launcherBack {
+    transition: none;
+  }
+
   .launcherIn,
   .exampleIn,
   .markBreath,

@@ -5,6 +5,7 @@ const GET: RegExp[] = [
   /^\/matcher\/match\/[0-9A-Za-z_-]+(\/events)?$/,
   /^\/matcher\/events$/,
   /^\/matcher\/standings$/,
+  /^\/matcher\/hall$/,
   /^\/scout\/(overview|status|search|register|team\/[^/]+|match\/[^/]+|lag\/[^/]+|serie\/[^/]+)$/,
   /^\/teams$/,
   /^\/chat\/status$/,

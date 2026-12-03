@@ -9,6 +9,8 @@ import Link from "@/components/quiet-link"
 import { getSimplifiedMatchStatus } from "@/lib/match-card-utils"
 import { getMatchEndTime, useMatchData, forceMatchDataPoll, type NormalizedMatch } from "@/lib/use-match-data"
 import { MatchCard } from "@/components/matcher/match-card"
+import { SearchField } from "@/components/ui/search-field"
+import { HallSchedule, buildOwnMatchIndex, useHallSchedule, type HallGame } from "@/components/matcher/hall-schedule"
 import { SelectMenu } from "@/components/ui/select-menu"
 import { useRestoreOpenMatch } from "@/components/build-refresh"
 import { MatchFeedModal, type MatchClockState, type MatchFeedEvent, type MatchPenalty } from "@/components/match-feed-modal"
@@ -27,7 +29,7 @@ type MatchTopScorer = {
   sevenMeterGoals?: number
 }
 
-type StatusFilter = "current" | "live" | "upcoming" | "finished"
+type StatusFilter = "current" | "live" | "upcoming" | "finished" | "hall"
 
 const getMatchStatus = (match: NormalizedMatch): StatusFilter => {
   const simplifiedStatus = getSimplifiedMatchStatus(match)
@@ -104,6 +106,7 @@ const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
   { value: "live", label: "Live" },
   { value: "upcoming", label: "Kommande" },
   { value: "finished", label: "Resultat" },
+  { value: "hall", label: "Öbacka" },
 ]
 
 const FINISHED_PAGE_SIZE = 12
@@ -144,6 +147,18 @@ const matchSearchText = (match: NormalizedMatch) => {
       `${pad(day)}/${pad(month)}`,
       String(d.getFullYear()),
     )
+  }
+  return normSearch(parts.filter(Boolean).join(" | "))
+}
+
+const hallSearchText = (game: HallGame) => {
+  const parts = [game.homeTeam, game.awayTeam, game.series, game.venue, `${game.hall}-hall`, game.result, game.time, game.date]
+  const d = new Date(`${game.date}T12:00:00`)
+  if (!Number.isNaN(d.getTime())) {
+    const day = d.getDate()
+    const month = d.getMonth() + 1
+    const pad = (n: number) => String(n).padStart(2, "0")
+    parts.push(`${day} ${SV_MONTHS[d.getMonth()]}`, SV_DAYS[d.getDay()], `${day}/${month}`, `${day}.${month}`, `${pad(day)}/${pad(month)}`, String(d.getFullYear()))
   }
   return normSearch(parts.filter(Boolean).join(" | "))
 }
@@ -237,6 +252,16 @@ const dedupeTimelineEvents = (events: MatchFeedEvent[]) => {
   })
 }
 
+function todayStockholm(): string {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())
+}
+
+function hallDayPhrase(date: string): string {
+  if (date === todayStockholm()) return "idag"
+  const d = new Date(`${date}T12:00:00`)
+  return new Intl.DateTimeFormat("sv-SE", { weekday: "long", day: "numeric", month: "long" }).format(d).replace(/^/, "på ")
+}
+
 function SectionHeader({
   label,
   count,
@@ -288,9 +313,18 @@ export function MatcherPageClient({ initialData }: { initialData?: EnhancedMatch
   const [searchLimit, setSearchLimit] = useState(SEARCH_PAGE_SIZE)
   // a search can be linked: /matcher?q=strands+18+januari
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("q")
+    const params = new URLSearchParams(window.location.search)
+    const q = params.get("q")
     if (q) setQuery(q)
+    if (params.get("vy") === "obacka") setStatusFilter("hall")
   }, [])
+  const hallData = useHallSchedule(statusFilter === "hall")
+  useEffect(() => {
+    const url = new URL(window.location.href)
+    if (statusFilter === "hall") url.searchParams.set("vy", "obacka")
+    else url.searchParams.delete("vy")
+    window.history.replaceState(window.history.state, "", url.toString())
+  }, [statusFilter])
   useEffect(() => {
     const url = new URL(window.location.href)
     if (query.trim()) url.searchParams.set("q", query.trim())
@@ -513,21 +547,31 @@ export function MatcherPageClient({ initialData }: { initialData?: EnhancedMatch
     return mergedMatches
   }, [statusFilter, liveUpcomingMatches, oldMatches])
 
+  const passesTeam = useCallback(
+    (match: NormalizedMatch) => {
+      if (!selectedTeamKeys) return true
+      if (selectedTeamKeys.has(match.normalizedTeam)) return true
+      const fallbackKey = match.teamType ? normalizeMatchKey(match.teamType) : ""
+      const classKey = teamClassKey(match.teamType)
+      return Boolean((fallbackKey && selectedTeamKeys.has(fallbackKey)) || (classKey && selectedTeamKeys.has(classKey)))
+    },
+    [selectedTeamKeys],
+  )
+
+  // Öbacka tab: with a team chosen only that team's games remain; the search works as elsewhere.
+  const keepHallGame = useCallback(
+    (game: HallGame, own: NormalizedMatch | null) => {
+      if (selectedTeamKeys && !(own && passesTeam(own))) return false
+      if (isSearching && !matchesQuery(hallSearchText(game), query)) return false
+      return true
+    },
+    [selectedTeamKeys, passesTeam, isSearching, query],
+  )
+  const ownHallIndex = useMemo(() => buildOwnMatchIndex(allMatches), [allMatches])
+
   const filteredMatches = useMemo(() => {
     return matchesForFilter.filter((match) => {
-      if (selectedTeamKeys) {
-        const normalizedKey = match.normalizedTeam
-        if (!selectedTeamKeys.has(normalizedKey)) {
-          const fallbackKey = match.teamType ? normalizeMatchKey(match.teamType) : ""
-          const classKey = teamClassKey(match.teamType)
-          if (
-            (!fallbackKey || !selectedTeamKeys.has(fallbackKey)) &&
-            (!classKey || !selectedTeamKeys.has(classKey))
-          ) {
-            return false
-          }
-        }
-      }
+      if (!passesTeam(match)) return false
 
       if (isSearching && !matchesQuery(matchSearchText(match), query)) {
         return false
@@ -549,7 +593,7 @@ export function MatcherPageClient({ initialData }: { initialData?: EnhancedMatch
 
       return true
     })
-  }, [matchesForFilter, selectedTeamKeys, statusFilter, isSearching, query])
+  }, [matchesForFilter, passesTeam, statusFilter, isSearching, query])
 
   const groupedMatches = useMemo(() => {
     const live: NormalizedMatch[] = []
@@ -604,8 +648,9 @@ export function MatcherPageClient({ initialData }: { initialData?: EnhancedMatch
       else if (st === "upcoming") upcoming += 1
       else finished += 1
     }
-    return { current: null, live: live || null, upcoming, finished } as Record<StatusFilter, number | null>
-  }, [oldMatches, liveUpcomingMatches, selectedTeamKeys, isSearching, query])
+    const hallUpcoming = (hallData.games || []).filter((g) => g.date >= todayStockholm() && keepHallGame(g, g.hhf ? ownHallIndex.get(String(g.matchId)) ?? null : null)).length
+    return { current: null, live: live || null, upcoming, finished, hall: hallData.games ? hallUpcoming : null } as Record<StatusFilter, number | null>
+  }, [oldMatches, liveUpcomingMatches, selectedTeamKeys, isSearching, query, hallData.games, keepHallGame, ownHallIndex])
 
   const liveCount = groupedMatches.live.length
   const visibleFinished = groupedMatches.finished.slice(0, isSearching ? searchLimit : finishedLimit)
@@ -665,6 +710,35 @@ export function MatcherPageClient({ initialData }: { initialData?: EnhancedMatch
       </section>
     ) : null
 
+  const hallNext = useMemo(() => {
+    const today = todayStockholm()
+    const upcomingHall = (hallData.games || []).filter((g) => g.date >= today)
+    if (!upcomingHall.length) return null
+    const first = upcomingHall.reduce((a, b) => (a.date <= b.date ? a : b)).date
+    const sameDay = upcomingHall.filter((g) => g.date === first)
+    return { date: first, games: sameDay.length, total: upcomingHall.length, others: sameDay.filter((g) => !g.hhf).length }
+  }, [hallData.games])
+
+  const hallTeaser = hallNext ? (
+    <button
+      type="button"
+      onClick={() => {
+        setStatusFilter("hall")
+        window.scrollTo({ top: 0, behavior: "smooth" })
+      }}
+      className="flex w-full items-center gap-3 border border-slate-200 px-4 py-3 text-left transition hover:border-slate-900"
+    >
+      <span className="min-w-0 flex-1">
+        <span className="block text-[11px] font-semibold uppercase tracking-widest text-slate-500">I Öbacka framöver</span>
+        <span className="mt-0.5 block text-sm text-slate-700">
+          {hallNext.games} {hallNext.games === 1 ? "match" : "matcher"} {hallDayPhrase(hallNext.date)}
+          {hallNext.others > 0 && `, ${hallNext.others} av andra föreningar`}. {hallNext.total} totalt i hallen.
+        </span>
+      </span>
+      <span className="shrink-0 text-sm font-semibold text-slate-950">Visa →</span>
+    </button>
+  ) : null
+
   const finishedSection =
     groupedMatches.finished.length > 0 ? (
       <section>
@@ -704,7 +778,7 @@ export function MatcherPageClient({ initialData }: { initialData?: EnhancedMatch
               <div
                 role="tablist"
                 aria-label="Filtrera matchvy"
-                className="grid grid-cols-4 gap-px border border-slate-900 bg-slate-900"
+                className="grid grid-cols-5 gap-px border border-slate-900 bg-slate-900"
               >
                 {STATUS_OPTIONS.map((option) => {
                   const isActive = statusFilter === option.value
@@ -761,29 +835,13 @@ export function MatcherPageClient({ initialData }: { initialData?: EnhancedMatch
               </div>
             </div>
             <div className="mt-2">
-                <div className="relative">
-                  <svg className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-                  </svg>
-                  <input
-                    type="search"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Sök lag, motståndare, datum…"
-                    aria-label="Sök matcher på lag, motståndare, hall, serie eller datum"
-                    className="w-full border border-slate-200 bg-white py-2.5 pl-9 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
-                  />
-                  {query && (
-                    <button
-                      type="button"
-                      onClick={() => setQuery("")}
-                      aria-label="Rensa sökningen"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-0.5 text-base leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-                    >
-                      ×
-                    </button>
-                  )}
-                </div>
+              <SearchField
+                value={query}
+                onValueChange={setQuery}
+                shortcut
+                placeholder={statusFilter === "hall" ? "Sök lag, klubb, serie, datum…" : "Sök lag, motståndare, datum…"}
+                aria-label="Sök matcher på lag, motståndare, hall, serie eller datum"
+              />
             </div>
           </div>
         </div>
@@ -800,7 +858,7 @@ export function MatcherPageClient({ initialData }: { initialData?: EnhancedMatch
             </div>
           )}
 
-          {(isLoading || (!activeError && !hasLoadedAnyMatches)) && filteredMatches.length === 0 && (
+          {statusFilter !== "hall" && (isLoading || (!activeError && !hasLoadedAnyMatches)) && filteredMatches.length === 0 && (
             <div className="divide-y divide-slate-100 border border-slate-200" aria-label="Hämtar matcher" role="status">
               {[0, 1, 2, 3, 4].map((i) => (
                 <div key={i} className="flex animate-pulse gap-4 px-4 py-4" style={{ animationDelay: `${i * 100}ms` }}>
@@ -814,7 +872,8 @@ export function MatcherPageClient({ initialData }: { initialData?: EnhancedMatch
             </div>
           )}
 
-          {!isLoading &&
+          {statusFilter !== "hall" &&
+            !isLoading &&
             filteredMatches.length === 0 &&
             !activeError &&
             hasCurrentPayload &&
@@ -832,7 +891,7 @@ export function MatcherPageClient({ initialData }: { initialData?: EnhancedMatch
               </p>
               {isSearching && (
                 <div className="mt-5 flex flex-wrap justify-center gap-2">
-                  {STATUS_OPTIONS.filter((o) => o.value !== "current" && o.value !== statusFilter && (tabCounts[o.value] ?? 0) > 0).map((o) => (
+                  {STATUS_OPTIONS.filter((o) => o.value !== "current" && o.value !== "hall" && o.value !== statusFilter && (tabCounts[o.value] ?? 0) > 0).map((o) => (
                     <button
                       key={o.value}
                       type="button"
@@ -862,6 +921,7 @@ export function MatcherPageClient({ initialData }: { initialData?: EnhancedMatch
             <>
               {liveSection ?? emptySlimRow("Live", "Matcher som just nu är igång.")}
               {upcomingSection ?? emptySlimRow("Kommande", "Det som står på tur i matchkalendern.")}
+              {hallTeaser}
               {finishedSection ?? emptySlimRow("Resultat", "Senaste resultaten.")}
             </>
           )}
@@ -869,6 +929,20 @@ export function MatcherPageClient({ initialData }: { initialData?: EnhancedMatch
           {!isLoading && filteredMatches.length > 0 && statusFilter === "live" && liveSection}
           {!isLoading && filteredMatches.length > 0 && statusFilter === "upcoming" && upcomingSection}
           {!isLoading && filteredMatches.length > 0 && statusFilter === "finished" && finishedSection}
+          {statusFilter === "hall" && (
+            <HallSchedule
+              games={hallData.games}
+              error={hallData.error}
+              ownById={ownHallIndex}
+              keep={keepHallGame}
+              filterNote={
+                [selectedTeam !== "all" ? teamOptions.find((t) => t.value === selectedTeam)?.label || selectedTeam : null, isSearching ? `"${query.trim()}"` : null]
+                  .filter(Boolean)
+                  .join(" och ") || null
+              }
+              onOpen={openMatchModal}
+            />
+          )}
         </div>
       </div>
 
