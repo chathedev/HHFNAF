@@ -9,10 +9,11 @@ import { kampenHrefFor, kampenPublicHref, type KampenStatus } from "@/lib/kampen
 // mount a staging host switches to its preview link.
 export function useKampenHref(status: KampenStatus | null | undefined) {
   const open = !!status?.open
+  const preview = !!status?.preview
   const url = status?.url ?? null
   const [href, setHref] = useState<string | null>(() => kampenPublicHref(status))
   useEffect(() => {
-    setHref(kampenHrefFor(window.location.hostname, { open, url }))
-  }, [open, url])
+    setHref(kampenHrefFor(window.location.hostname, { open, preview, url }))
+  }, [open, preview, url])
   return href
 }

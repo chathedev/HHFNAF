@@ -28,9 +28,11 @@ async function fetchStatus(): Promise<{ value: KampenStatus; answered: boolean }
       cache: "no-store",
     })
     if (!res.ok) return { value: KAMPEN_CLOSED, answered: false }
-    const body = (await res.json()) as { open?: unknown; url?: unknown } | null
-    if (!body || body.open !== true) return { value: KAMPEN_CLOSED, answered: true }
-    return { value: { open: true, url: safeUrl(body.url) }, answered: true }
+    const body = (await res.json()) as { open?: unknown; preview?: unknown; url?: unknown } | null
+    if (!body) return { value: KAMPEN_CLOSED, answered: true }
+    const preview = body.preview === true
+    if (body.open !== true) return { value: { open: false, preview, url: null }, answered: true }
+    return { value: { open: true, preview, url: safeUrl(body.url) }, answered: true }
   } catch {
     return { value: KAMPEN_CLOSED, answered: false }
   }

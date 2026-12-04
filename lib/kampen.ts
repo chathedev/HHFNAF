@@ -2,10 +2,12 @@
 // The news card on the home page follows the camp's own sales status: on the public site it
 // shows only while sales are open (GET /api/public/status on the camp service, read server side
 // by lib/kampen-status.ts, at most 3 s old, and rendered into the home page HTML). Staging follows
-// the same switch, linked to the camp's staging address.
+// the admin's switch (status.preview), linked to the camp's staging address.
 
-export type KampenStatus = { open: boolean; url: string | null }
-export const KAMPEN_CLOSED: KampenStatus = { open: false, url: null }
+// open = on sale on the PUBLIC site (camp released + switch); preview = the admin switch alone, which
+// drives the staging website (Charlie 2026-12-04: staging reacts to the admin, the public site does not).
+export type KampenStatus = { open: boolean; preview?: boolean; url: string | null }
+export const KAMPEN_CLOSED: KampenStatus = { open: false, preview: false, url: null }
 export const KAMPEN_PUBLIC_URL = "https://kampen.harnosandshf.se/"
 
 export const KAMPEN_CARD = {
@@ -25,13 +27,13 @@ export function kampenPublicHref(status: KampenStatus | null | undefined): strin
 }
 
 // Where the card links for a given site hostname, or null when the card should not show.
-// Every host follows the sales switch in the camp admin (closed = no card anywhere); staging
-// hosts link to the camp's staging copy instead of the public site.
+// Staging hosts follow the admin switch (preview) and link to the staging camp; every other host
+// follows the public status (open).
 export function kampenHrefFor(hostname: string, status: KampenStatus | null | undefined): string | null {
-  if (!status?.open) return null
   const host = hostname.toLowerCase()
-  if (/^[a-z0-9-]+-staging\.harnosandshf\.se$/.test(host)) return "https://kampen-staging.harnosandshf.se/"
-  if (/(^|\.)staging\.harnosandshf\.se$/.test(host)) return "https://kampen.staging.harnosandshf.se/"
-  if (host === "localhost" || host === "127.0.0.1") return "https://kampen.staging.harnosandshf.se/"
+  const preview = !!status?.preview
+  if (/^[a-z0-9-]+-staging\.harnosandshf\.se$/.test(host)) return preview ? "https://kampen-staging.harnosandshf.se/" : null
+  if (/(^|\.)staging\.harnosandshf\.se$/.test(host)) return preview ? "https://kampen.staging.harnosandshf.se/" : null
+  if (host === "localhost" || host === "127.0.0.1") return preview ? "https://kampen.staging.harnosandshf.se/" : null
   return kampenPublicHref(status)
 }
