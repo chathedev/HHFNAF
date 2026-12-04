@@ -1,0 +1,785 @@
+{
+ "medlemsportal": {
+  "blocks": [
+   {
+    "eyebrow": "Ny undersida",
+    "type": "text",
+    "title": "Vem söker information?",
+    "paragraphs": [
+     "Välj en ingång. Varje målgrupp har en egen undersida med åldersanpassad information och länkar till HHF:s dokument."
+    ],
+    "callout": "",
+    "items": [],
+    "tags": [],
+    "bullets": [],
+    "links": [],
+    "cards": [
+     {
+      "title": "Ledare",
+      "text": "Tränare, lagledare och andra som organiserar laget.",
+      "href": "#ledare"
+     },
+     {
+      "title": "Spelare",
+      "text": "Träning, matcher, trygghet och utveckling.",
+      "href": "#spelare"
+     },
+     {
+      "title": "Föräldrar",
+      "text": "Praktiskt stöd, förväntningar och gemensamma insatser.",
+      "href": "#foraldrar"
+     }
+    ]
+   },
+   {
+    "eyebrow": "Så håller vi det uppdaterat",
+    "type": "text",
+    "title": "En källa per uppgift",
+    "paragraphs": [
+     "De viktigaste frågorna kan besvaras på några klick, utan att känna till vem som sköter frågan."
+    ],
+    "callout": "",
+    "items": [
+     {
+      "title": "Laget.se",
+      "text": "Lag, medlemmar, kallelser, kalender och närvaro."
+     },
+     {
+      "title": "Google Drive",
+      "text": "Styrdokument, livscykel, rutiner och mallar."
+     },
+     {
+      "title": "HHF:s hemsida",
+      "text": "Enkla förklaringar, ingångar och länkar. Inte samma information på flera ställen."
+     }
+    ],
+    "tags": [
+     "Introduktion",
+     "Lagroller",
+     "Arbetsinsatser",
+     "Domare",
+     "Utbildning",
+     "Trygghet"
+    ],
+    "bullets": [],
+    "links": [],
+    "cards": []
+   }
+  ]
+ },
+ "ledare": {
+  "blocks": [
+   {
+    "eyebrow": "För ledare",
+    "type": "text",
+    "title": "Ledare: en samlad handbok",
+    "paragraphs": [
+     "Välkommen som tränare, ledare eller administrativt ansvarig. Här finns introduktion och rutiner före, under och efter säsongen."
+    ],
+    "callout": "För tränare är det viktigt att alla aktiviteter läggs i Laget.se så att deltagande och LOK-stöd kan rapporteras korrekt enligt föreningens tränarinformation.",
+    "items": [],
+    "tags": [],
+    "bullets": [],
+    "links": [],
+    "cards": []
+   },
+   {
+    "eyebrow": "Anpassat efter ålder",
+    "type": "ages",
+    "title": "Vad gäller för åldersgruppen?",
+    "sub": "Välj ålder. Uppgifterna är hämtade från föreningens livscykel och ledarunderlag. Livscykeln är ett arbetsunderlag och kan förändras.",
+    "ages": [
+     {
+      "label": "U6–U8",
+      "title": "Lek och rörelse",
+      "text": [
+       "Planera korta, lekfulla pass med bollvana, motorik och trygghet som fokus. Informera vårdnadshavare om tider och kontaktvägar."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "U9–U10",
+      "title": "Grundläggande handboll",
+      "text": [
+       "Variera övningar, skapa speltid för alla och samordna sammandrag med lagets föräldrar."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "U11–U12",
+      "title": "Utveckling och gemenskap",
+      "text": [
+       "Utveckla teknik, samspel och speluppfattning. Kommunicera träning, cuper och föräldrauppdrag i lagets ordinarie kanaler."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "U13–U14",
+      "title": "Lagspel och ansvar",
+      "text": [
+       "Planera säsong, matcher och cuper; följ föreningens styrdokument och diskutera belastning och trygghet."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "U15–U16",
+      "title": "Fördjupad utveckling",
+      "text": [
+       "Samordna utvecklingssamtal, träningsbelastning och möjligheter till USM där det är aktuellt."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "U17–U18",
+      "title": "Övergång till seniorhandboll",
+      "text": [
+       "Samverka med äldre lag och seniorverksamheten om progression och hållbar träningsmiljö."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "Senior/A-lag",
+      "title": "Seniorverksamhet",
+      "text": [
+       "Följ lagets aktuella tränings- och matchplan samt föreningens gemensamma riktlinjer."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "label": "Livscykel HHF",
+      "href": "https://docs.google.com/spreadsheets/d/1XUcX-LHWRG-nO0Jm6nqFAaGVJwd05OQMGqc0b32BIbI/edit"
+     }
+    ]
+   },
+   {
+    "eyebrow": "Rutiner och ansvar",
+    "type": "topics",
+    "topics": [
+     {
+      "hint": "Befintligt dokument",
+      "verified": true,
+      "title": "Ny som ledare",
+      "items": [
+       "Introduktion och stöd från föreningen.",
+       "Lägg in spelare, aktiviteter och närvaro i Laget.se.",
+       "Samordna lagkommunikation och föräldrainformation."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Tränarinformation HHF",
+        "href": "https://docs.google.com/document/d/1BbkPrb4q6fz8G12kLdqEXqEqPE2L21eJ/edit"
+       },
+       {
+        "label": "Laget.se",
+        "href": "https://www.laget.se/HarnosandsHF/"
+       }
+      ]
+     },
+     {
+      "hint": "Arbetsunderlag, kontrollera",
+      "verified": false,
+      "title": "Ledarkontrakt och uppförandekod",
+      "items": [
+       "Planera träningar och matcher; bidra till rolig och trygg idrott.",
+       "Gör säsongsplan före första föräldramötet.",
+       "Delta i utbildningar och ledarmöten.",
+       "Ledarkompassen/ledarkontraktet behöver färdigställas enligt septemberprotokollet."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Code of Conduct för ledare",
+        "href": "https://docs.google.com/document/d/1GT8fP2y_QvLDv3zDtQmJckoKSyQn0ApY/edit"
+       },
+       {
+        "label": "Styrelsemöte 28 september",
+        "href": "https://docs.google.com/document/d/1Uz2HesbY64Q3oh3iNhWu55WQkKcBoY6dS5in9FqRXO4/edit"
+       }
+      ]
+     },
+     {
+      "hint": "Befintligt dokument",
+      "verified": true,
+      "title": "Lagets organisation",
+      "items": [
+       "Tillsätt roller: lagledare, kassör, materialansvarig, lagadmin och arbetsinsatsansvarig.",
+       "Avlasta tränare genom fördelning av uppgifter.",
+       "Uppdatera kontaktpersoner i Laget.se."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Roller inom laget",
+        "href": "https://docs.google.com/document/d/1RLoCk7az-R99d5fKmKL_SVHnri0_x-iJ/edit"
+       }
+      ]
+     },
+     {
+      "hint": "Arbetsunderlag, kontrollera",
+      "verified": false,
+      "title": "Matcher, domare och sekretariat",
+      "items": [
+       "Handboll Norr hanterar serie- och domarfrågor enligt tränarinformationen.",
+       "Föreningen har även internt ansvar för domartillsättning och matcharrangemang.",
+       "Laget behöver veta vem som bokar matcher i ProFixio och vem som bemannar sekretariat."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Tränarinformation HHF",
+        "href": "https://docs.google.com/document/d/1BbkPrb4q6fz8G12kLdqEXqEqPE2L21eJ/edit"
+       },
+       {
+        "label": "Styrelsemöte 28 september",
+        "href": "https://docs.google.com/document/d/1Uz2HesbY64Q3oh3iNhWu55WQkKcBoY6dS5in9FqRXO4/edit"
+       }
+      ]
+     },
+     {
+      "hint": "Arbetsunderlag, kontrollera",
+      "verified": false,
+      "title": "Utbildning och planering",
+      "items": [
+       "Föreningens livscykel anger preliminär progression TU1–TU5 beroende på ålder.",
+       "Se utbildningsbehov, föreningsträffar och externa kurser.",
+       "Publicera verifierade datum i en gemensam kalender."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Livscykel HHF",
+        "href": "https://docs.google.com/spreadsheets/d/1XUcX-LHWRG-nO0Jm6nqFAaGVJwd05OQMGqc0b32BIbI/edit"
+       },
+       {
+        "label": "Sportkommitténs årshjul 2027",
+        "href": "https://docs.google.com/spreadsheets/d/1w40yukM2OpeUkkirsOG-jhUfg7KftQdG/edit"
+       }
+      ]
+     },
+     {
+      "hint": "Arbetsunderlag, kontrollera",
+      "verified": false,
+      "title": "Resor och cuper",
+      "items": [
+       "Följ föreningens resepolicy och säkerhetskrav.",
+       "För större resor: planera färdmedel, ledare och kontaktuppgifter enligt aktuell beslutad rutin.",
+       "Föreningens rekommenderade cuper ska förtydligas."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Resepolicy",
+        "href": "https://docs.google.com/document/d/1FgbAxwT_JDQPAxecCAyrIcojfuWO_efQ/edit"
+       },
+       {
+        "label": "Styrelsemöte 28 september",
+        "href": "https://docs.google.com/document/d/1Uz2HesbY64Q3oh3iNhWu55WQkKcBoY6dS5in9FqRXO4/edit"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "spelare": {
+  "blocks": [
+   {
+    "eyebrow": "För spelare",
+    "type": "text",
+    "title": "Din handboll, från första träningen till seniorlag",
+    "paragraphs": [
+     "Här hittar du hur du börjar, vad som händer i laget och vilka möjligheter det finns när du vill fortsätta utvecklas."
+    ],
+    "callout": "",
+    "items": [],
+    "tags": [],
+    "bullets": [],
+    "links": [],
+    "cards": []
+   },
+   {
+    "eyebrow": "Anpassat efter ålder",
+    "type": "ages",
+    "title": "Vad gäller för åldersgruppen?",
+    "sub": "Välj ålder. Uppgifterna är hämtade från föreningens livscykel och ledarunderlag. Livscykeln är ett arbetsunderlag och kan förändras.",
+    "ages": [
+     {
+      "label": "U6–U8",
+      "title": "Börja spela",
+      "text": [
+       "Ha roligt, prova rörelser, lär känna lagkamrater och våga testa nya saker."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "U9–U10",
+      "title": "Lär dig spelet",
+      "text": [
+       "Träna passningar, skott, försvar och samarbete. Fråga ledarna om sammandrag."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "U11–U12",
+      "title": "Utvecklas i ditt lag",
+      "text": [
+       "Träna teknik och speluppfattning och prata med ledaren om vad du vill utveckla."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "U13–U14",
+      "title": "Ta mer ansvar",
+      "text": [
+       "Delta i lagets planering, utveckla samarbete och ge respekt åt domare, motspelare och lagkamrater."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "U15–U16",
+      "title": "Fortsätt utvecklas",
+      "text": [
+       "Balansera träning, vila och skola. Fråga ledaren om matcher, cuper och eventuellt USM."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "U17–U18",
+      "title": "Nästa steg",
+      "text": [
+       "Prata med ledarna om utvecklingsmål och vägen vidare inom föreningen."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "Senior/A-lag",
+      "title": "Handboll över tid",
+      "text": [
+       "Hitta information om ditt lag, träning och matcher i föreningens ordinarie kanaler."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "label": "Livscykel HHF",
+      "href": "https://docs.google.com/spreadsheets/d/1XUcX-LHWRG-nO0Jm6nqFAaGVJwd05OQMGqc0b32BIbI/edit"
+     }
+    ]
+   },
+   {
+    "type": "topics",
+    "topics": [
+     {
+      "hint": "Befintligt dokument",
+      "verified": true,
+      "title": "Ny i HHF",
+      "items": [
+       "Hitta laget för din ålder och kontakta tränaren.",
+       "Prova träning och fråga ledaren vad du behöver.",
+       "Vårdnadshavare hjälper till med registrering och kontaktuppgifter."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Laget.se",
+        "href": "https://www.laget.se/HarnosandsHF/"
+       }
+      ]
+     },
+     {
+      "hint": "Befintligt dokument",
+      "verified": true,
+      "title": "Träning och matcher",
+      "items": [
+       "Laget.se visar aktiviteter och kallelser.",
+       "Svara på kallelser eller meddela ledare om du inte kan delta.",
+       "Matchspel och träningsmängd förändras med ålder."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Tränarinformation HHF",
+        "href": "https://docs.google.com/document/d/1BbkPrb4q6fz8G12kLdqEXqEqPE2L21eJ/edit"
+       },
+       {
+        "label": "Livscykel HHF",
+        "href": "https://docs.google.com/spreadsheets/d/1XUcX-LHWRG-nO0Jm6nqFAaGVJwd05OQMGqc0b32BIbI/edit"
+       }
+      ]
+     },
+     {
+      "hint": "Arbetsunderlag, kontrollera",
+      "verified": false,
+      "title": "Din utveckling",
+      "items": [
+       "Minicup och sammandrag i yngre åldrar; serie/USM i äldre åldrar enligt livscykeln.",
+       "Föreningen kan erbjuda extra träning, cuper och andra utvecklingsmöjligheter.",
+       "Prata med din ledare om önskemål och mål."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Livscykel HHF",
+        "href": "https://docs.google.com/spreadsheets/d/1XUcX-LHWRG-nO0Jm6nqFAaGVJwd05OQMGqc0b32BIbI/edit"
+       }
+      ]
+     },
+     {
+      "hint": "Förslag till portal",
+      "verified": false,
+      "title": "Trygghet och gemenskap",
+      "items": [
+       "I HHF ska alla få vara med och utvecklas.",
+       "Prata med en ledare eller vuxen du litar på om något inte känns bra.",
+       "Visa respekt för motspelare, domare och lagkamrater."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Code of Conduct för ledare",
+        "href": "https://docs.google.com/document/d/1GT8fP2y_QvLDv3zDtQmJckoKSyQn0ApY/edit"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "foraldrar": {
+  "blocks": [
+   {
+    "eyebrow": "För föräldrar",
+    "type": "text",
+    "title": "Så fungerar det runt laget",
+    "paragraphs": [
+     "Föreningen drivs tillsammans. Här kan du hitta vad som förväntas av föräldrar, vilka roller som behövs och hur du hittar rätt information."
+    ],
+    "callout": "",
+    "items": [],
+    "tags": [],
+    "bullets": [],
+    "links": [],
+    "cards": []
+   },
+   {
+    "eyebrow": "Anpassat efter ålder",
+    "type": "ages",
+    "title": "Vad gäller för åldersgruppen?",
+    "sub": "Välj ålder. Uppgifterna är hämtade från föreningens livscykel och ledarunderlag. Livscykeln är ett arbetsunderlag och kan förändras.",
+    "ages": [
+     {
+      "label": "U6–U8",
+      "title": "Första stegen",
+      "text": [
+       "Hjälp barnet att hitta sitt lag och rätt träningstid. Fråga ledaren om utrustning och rutiner."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "U9–U10",
+      "title": "Stöd vid sammandrag",
+      "text": [
+       "Håll koll på lagets kallelser, transporter och eventuella föräldrauppdrag."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "U11–U12",
+      "title": "Hjälp laget",
+      "text": [
+       "Följ information från tränare och lagföräldrar om matcher, cuper och gemensamma aktiviteter."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "U13–U14",
+      "title": "Trygg idrottsmiljö",
+      "text": [
+       "Stötta ungdomens egna mål och följ föreningens riktlinjer för föräldrar vid matcher."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "U15–U16",
+      "title": "Ungdomshandboll",
+      "text": [
+       "Uppmuntra balans mellan idrott, skola och återhämtning. Be ledarna om säsongsplan."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "U17–U18",
+      "title": "Vägen vidare",
+      "text": [
+       "Stöd ungdomens självständighet och prata med ledarna om övergångar mellan lag."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     },
+     {
+      "label": "Senior/A-lag",
+      "title": "Seniorhandboll",
+      "text": [
+       "Hitta spelschema och kontaktvägar via föreningens ordinarie webbplats."
+      ],
+      "note": "Praktisk vägledning. För bindande regler, åldersindelning, tränings- och matchtider: kontrollera föreningens aktuella dokument och laginformation.",
+      "links": [
+       {
+        "label": "Hitta aktuellt lag och kontaktvägar",
+        "href": "https://www.harnosandshf.se/lag"
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "label": "Livscykel HHF",
+      "href": "https://docs.google.com/spreadsheets/d/1XUcX-LHWRG-nO0Jm6nqFAaGVJwd05OQMGqc0b32BIbI/edit"
+     }
+    ]
+   },
+   {
+    "type": "topics",
+    "topics": [
+     {
+      "hint": "Befintligt dokument",
+      "verified": true,
+      "title": "Ny handbollsförälder",
+      "items": [
+       "Kontakta tränaren och prova på en träning.",
+       "Följ information och kallelser i Laget.se.",
+       "Hjälp barnet att få en trygg start och håll kontakt med ledarna."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Tränarinformation HHF",
+        "href": "https://docs.google.com/document/d/1BbkPrb4q6fz8G12kLdqEXqEqPE2L21eJ/edit"
+       },
+       {
+        "label": "Laget.se",
+        "href": "https://www.laget.se/HarnosandsHF/"
+       }
+      ]
+     },
+     {
+      "hint": "Befintligt dokument",
+      "verified": true,
+      "title": "Föräldraroller i laget",
+      "items": [
+       "Lagkassör sköter avgifter, betalningar och underlag.",
+       "Arbetsinsatsansvarig samordnar scheman och uppgifter.",
+       "Lagadmin är kontaktväg mot föreningens kommittéer och styrelse."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Roller inom laget",
+        "href": "https://docs.google.com/document/d/1RLoCk7az-R99d5fKmKL_SVHnri0_x-iJ/edit"
+       }
+      ]
+     },
+     {
+      "hint": "Arbetsunderlag, kontrollera",
+      "verified": false,
+      "title": "Försäljning och föreningsinsatser",
+      "items": [
+       "Livscykeln visar vilka insatser som kan gälla i olika åldrar.",
+       "Exempel i materialet: Rawnice, café, teatergarderob, seniorarrangemang och stadsfest.",
+       "Aktuella säljperioder, arbetsdatum och ansvariga måste publiceras separat när de är fastställda."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Livscykel HHF",
+        "href": "https://docs.google.com/spreadsheets/d/1XUcX-LHWRG-nO0Jm6nqFAaGVJwd05OQMGqc0b32BIbI/edit"
+       },
+       {
+        "label": "Styrelsemöte 28 september",
+        "href": "https://docs.google.com/document/d/1Uz2HesbY64Q3oh3iNhWu55WQkKcBoY6dS5in9FqRXO4/edit"
+       }
+      ]
+     },
+     {
+      "hint": "Befintligt dokument",
+      "verified": true,
+      "title": "Matchdag och resor",
+      "items": [
+       "Lagen kan bidra med matchvärd, städning och sekretariat beroende på ålder.",
+       "Resor ska ske enligt föreningens resepolicy.",
+       "Kontrollera samlingstider och praktisk information hos lagledaren."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Roller inom laget",
+        "href": "https://docs.google.com/document/d/1RLoCk7az-R99d5fKmKL_SVHnri0_x-iJ/edit"
+       },
+       {
+        "label": "Resepolicy",
+        "href": "https://docs.google.com/document/d/1FgbAxwT_JDQPAxecCAyrIcojfuWO_efQ/edit"
+       }
+      ]
+     },
+     {
+      "hint": "Förslag till portal",
+      "verified": false,
+      "title": "Trygg miljö",
+      "items": [
+       "Alla föräldrar bidrar till ett positivt klimat.",
+       "Visa respekt för ledare, spelare och domare.",
+       "Kontakta ledare eller styrelse vid frågor och oro."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Code of Conduct för ledare",
+        "href": "https://docs.google.com/document/d/1GT8fP2y_QvLDv3zDtQmJckoKSyQn0ApY/edit"
+       }
+      ]
+     },
+     {
+      "hint": "Förslag till portal",
+      "verified": false,
+      "title": "Ekonomi och intern information",
+      "items": [
+       "Generella regler kan läsas öppet.",
+       "Lagbudgetar och personuppgifter ska hanteras i skyddade system.",
+       "Behörigheter bestäms av föreningen."
+      ],
+      "text": [],
+      "links": [
+       {
+        "label": "Roller inom laget",
+        "href": "https://docs.google.com/document/d/1RLoCk7az-R99d5fKmKL_SVHnri0_x-iJ/edit"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

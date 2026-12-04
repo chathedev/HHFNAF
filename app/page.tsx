@@ -1,13 +1,14 @@
 import { HomePageClientSealed } from "./page-client"
 import { sealProps } from "@/lib/page-seal"
 import { getInitialMatchWindow } from "@/lib/get-initial-match-window"
+import { getKampenStatus } from "@/lib/kampen-status"
 import type { EnhancedMatchData, NormalizedMatch } from "@/lib/use-match-data"
 
-// Revalidate data every 60 seconds
+// Kept from earlier: the page renders per request anyway (the root layout reads headers()).
 export const revalidate = 60
 
 // Strip heavy timeline/event data from matches for the initial HTML payload.
-// The client re-fetches full data on mount — this just makes the first paint faster
+// The client re-fetches full data on mount. This just makes the first paint faster
 // by reducing the serialized HTML size by ~20-30KB.
 function stripHeavyMatchData(data: EnhancedMatchData | undefined): EnhancedMatchData | undefined {
   if (!data) return data
@@ -28,11 +29,15 @@ function stripHeavyMatchData(data: EnhancedMatchData | undefined): EnhancedMatch
 }
 
 export default async function HomePage() {
-  const initialData = await getInitialMatchWindow({
-    minMatches: 6,
-    maxDays: 21,
-  })
+  // Camp sales status for the Handbollskampen card (closed on any error, never blocks the page).
+  const [initialData, kampen] = await Promise.all([
+    getInitialMatchWindow({
+      minMatches: 6,
+      maxDays: 21,
+    }),
+    getKampenStatus(),
+  ])
 
-  const sealed = await sealProps({ initialData: stripHeavyMatchData(initialData) })
+  const sealed = await sealProps({ initialData: stripHeavyMatchData(initialData), kampen })
   return <HomePageClientSealed sealed={sealed} />
 }

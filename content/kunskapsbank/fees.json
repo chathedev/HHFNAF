@@ -1,0 +1,38 @@
+{
+  "season": "2026–2027",
+  "source": { "label": "Avgifter 2026-27 (laget.se)", "href": "https://www.laget.se/HarnosandsHF/Document/Download/1131815/12050086" },
+  "training": [
+    { "group": "Födda 2020", "fee": "0 kr" },
+    { "group": "Födda 2019", "fee": "300 kr" },
+    { "group": "Födda 2018", "fee": "300 kr" },
+    { "group": "Födda 2017", "fee": "500 kr" },
+    { "group": "Födda 2016", "fee": "600 kr" },
+    { "group": "Födda 2015", "fee": "700 kr" },
+    { "group": "Födda 2014", "fee": "800 kr" },
+    { "group": "Födda 2013", "fee": "1 300 kr" },
+    { "group": "Födda 2012", "fee": "1 500 kr" },
+    { "group": "Födda 2011", "fee": "1 600 kr" },
+    { "group": "Födda 2010", "fee": "1 600 kr" },
+    { "group": "Födda 2009", "fee": "2 000 kr" },
+    { "group": "Födda 2008", "fee": "2 000 kr" },
+    { "group": "A-lag", "fee": "1 000 kr" }
+  ],
+  "membership": "350 kr per aktiv, eller 500 kr per familj.",
+  "membershipWho": "Medlemsavgiften betalas av alla aktiva i klubben, från handbollslek till seniorlagen, och av ledare, tränare och styrelse.",
+  "license": "Laglicens betalas av spelare från det år de fyller 15. Avgiften sätts när fakturan från Svenska Handbollförbundet har fördelats.",
+  "payment": "Alla avgifter samlas in av lagets kassör, som sedan betalar till föreningen.",
+  "trainingWhy": "Träningsavgiften ökar med åldern, eftersom äldre lag får fler träningstider och bättre hallar.",
+  "coaches": "Tränare med spelande barn betalar ingen träningsavgift, för upp till två träningsavgifter per lag.",
+  "grant": {
+    "text": "Föreningen betalar ut ett lagbidrag per spelare i två omgångar: efter inbetald tränings- och medlemsavgift, och efter juluppehållet.",
+    "rows": [
+      { "group": "U8", "amount": "250 kr" },
+      { "group": "U10", "amount": "250 kr" },
+      { "group": "U12", "amount": "800 kr" },
+      { "group": "U14", "amount": "1 800 kr" },
+      { "group": "U16 och äldre", "amount": "1 800 kr" }
+    ],
+    "teamPays": "Lagbidraget ska bekosta resor, anmälningsavgifter och domare.",
+    "clubPays": "Föreningen bekostar hallhyra, tränare, bollar, medicinväska, försäkringar, kansli och utbildning."
+  }
+}

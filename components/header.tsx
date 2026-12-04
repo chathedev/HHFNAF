@@ -1,17 +1,53 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import Link from "@/components/quiet-link"
 import { useOmOssVisible } from "@/lib/use-om-oss-visible"
+import { useKbHref } from "@/lib/use-kb-href"
+import { useSitePath, useHomeHref } from "@/lib/use-site-path"
 import Image from "@/components/quiet-image"
-import { Menu, X, Instagram, Facebook, ShoppingBag } from "lucide-react"
+import { Menu, X, Instagram, Facebook, ShoppingBag, ChevronDown } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { SHOP_URL, useShopStatus } from "@/components/shop-status-provider"
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  // Desktop dropdowns: one at a time, driven by hover. Leaving closes it after a short grace
+  // period (so the pointer can cross the gap to the panel); a click never pins it open with a
+  // mouse, only a tap (no hover on touch screens) toggles it.
+  const [openGroup, setOpenGroup] = useState<string | null>(null)
+  const closeTimer = useRef<number | null>(null)
+  const cancelClose = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current)
+    closeTimer.current = null
+  }
+  const openNow = (name: string) => {
+    cancelClose()
+    setOpenGroup(name)
+  }
+  const closeSoon = () => {
+    cancelClose()
+    closeTimer.current = window.setTimeout(() => setOpenGroup(null), 140)
+  }
+  useEffect(() => {
+    if (!openGroup) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpenGroup(null) }
+    const onDown = (e: PointerEvent) => { if (!(e.target as Element)?.closest?.("[data-nav-group]")) setOpenGroup(null) }
+    window.addEventListener("keydown", onKey)
+    window.addEventListener("pointerdown", onDown)
+    return () => {
+      window.removeEventListener("keydown", onKey)
+      window.removeEventListener("pointerdown", onDown)
+    }
+  }, [openGroup])
+  useEffect(() => () => cancelClose(), [])
   const showOmOss = useOmOssVisible()
+  // The app path (the knowledge base's own address shows "/" for /kunskapsbank).
+  const sitePath = useSitePath()
+  const homeHref = useHomeHref()
+  // Knowledge base (another site): a plain link, shown only where it can be opened.
+  const kbHref = useKbHref()
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const { shopVisible } = useShopStatus()
@@ -90,24 +126,40 @@ function Header() {
     return null
   }
 
-  const navLinks = [
-    { name: "Hem", href: "/" },
+  // Fewer, grouped menu items (Charlie 2026-11-30): two plain links and two small groups.
+  type NavItem = { name: string; href: string; sub?: string; external?: boolean }
+  type NavGroup = { name: string; href?: string; items?: NavItem[] }
+  const navGroups: NavGroup[] = [
+    { name: "Hem", href: homeHref },
     { name: "Lag", href: "/lag" },
-    { name: "Matcher", href: "/matcher" },
-    { name: "Tabeller", href: "/tabeller" },
-    { name: "Scout", href: "/scout" },
-    ...(showOmOss ? [{ name: "Om oss", href: "/om-oss" }] : []),
-    { name: "Kontakt", href: "/kontakt" },
+    {
+      name: "Matcher",
+      items: [
+        { name: "Matcher", href: "/matcher", sub: "Live, resultat och kommande" },
+        { name: "Tabeller", href: "/tabeller", sub: "Seriernas ställning" },
+        { name: "Scout", href: "/scout", sub: "Statistik och prognoser" },
+      ],
+    },
+    {
+      name: "Föreningen",
+      items: [
+        ...(showOmOss ? [{ name: "Om oss", href: "/om-oss", sub: "Historia, styrelse och värdegrund" }] : []),
+        ...(kbHref ? [{ name: "Kunskapsbank", href: kbHref, sub: "För föräldrar, spelare och tränare", external: !kbHref.startsWith("/") }] : []),
+        { name: "Partners", href: "/partners", sub: "Företagen som stöttar oss" },
+        { name: "Kontakt", href: "/kontakt", sub: "Mejl och kontaktformulär" },
+      ],
+    },
   ]
-  // /scout has sub pages (teams, match previews); keep its link active on all of them.
-  const isActive = (href: string) => pathname === href || (href === "/scout" && pathname.startsWith("/scout/"))
+  // A link is active on its own page and on sub pages (/scout/..., /kunskapsbank/...).
+  const isActive = (href: string) => (/^https?:/.test(href) ? false : href !== "/" ? sitePath === href || sitePath.startsWith(`${href}/`) : sitePath === "/")
+  const groupActive = (g: NavGroup) => (g.href ? isActive(g.href) : (g.items || []).some((i) => isActive(i.href)))
 
   return (
     <>
       <header
         className={`fixed top-0 left-0 w-full z-50 text-white shadow-lg transition-[background-color] duration-300
           ${
-            pathname === "/"
+            sitePath === "/"
               ? scrolled
                 ? "bg-black/95"
                 : "bg-transparent"
@@ -115,8 +167,8 @@ function Header() {
           }
         `}
       >
-        <div className="container mx-auto px-4 py-2 flex justify-between items-center">
-          <Link href="/" className="flex items-center gap-3">
+        <div className="container mx-auto px-4 py-2 flex justify-between items-center !overflow-visible">
+          <Link href={homeHref} className="flex items-center gap-3">
             <div className="relative w-16 h-16">
               <Image
                 src="/logo.png"
@@ -146,22 +198,62 @@ function Header() {
 
           {/* Desktop navigation */}
           <nav className="hidden md:flex items-center gap-6 ml-auto">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`relative whitespace-nowrap text-base font-medium py-2 group transition-colors duration-300
-                  ${isActive(link.href) ? "text-orange-500" : "text-white hover:text-gray-300"}
-                `}
-              >
-                {link.name}
-                <span
-                  className={`absolute bottom-0 left-0 h-[3px] bg-orange-500 transition-[width] duration-300 ease-out
-                    ${isActive(link.href) ? "w-full" : "w-0 group-hover:w-full"}
-                  `}
-                />
-              </Link>
-            ))}
+            {navGroups.map((g) =>
+              g.href ? (
+                <Link
+                  key={g.name}
+                  href={g.href}
+                  className={`relative whitespace-nowrap text-base font-medium py-2 group transition-colors duration-300 ${groupActive(g) ? "text-orange-500" : "text-white hover:text-gray-300"}`}
+                >
+                  {g.name}
+                  <span className={`absolute bottom-0 left-0 h-[3px] bg-orange-500 transition-[width] duration-300 ease-out ${groupActive(g) ? "w-full" : "w-0 group-hover:w-full"}`} />
+                </Link>
+              ) : (
+                <div
+                  key={g.name}
+                  data-nav-group
+                  className="relative"
+                  onPointerEnter={(e) => { if (e.pointerType === "mouse") openNow(g.name) }}
+                  onPointerLeave={(e) => { if (e.pointerType === "mouse") closeSoon() }}
+                  onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenGroup((cur) => (cur === g.name ? null : cur)) }}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={openGroup === g.name}
+                    aria-controls={`nav-${g.name}`}
+                    onPointerUp={(e) => { if (e.pointerType !== "mouse") setOpenGroup((cur) => (cur === g.name ? null : g.name)) }}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") { e.preventDefault(); openNow(g.name) } }}
+                    className={`relative inline-flex items-center gap-1 whitespace-nowrap py-2 text-base font-medium transition-colors duration-300 ${groupActive(g) || openGroup === g.name ? "text-orange-500" : "text-white hover:text-gray-300"}`}
+                  >
+                    {g.name}
+                    <ChevronDown className={`h-4 w-4 transition-transform ${openGroup === g.name ? "rotate-180" : ""}`} aria-hidden />
+                    <span className={`absolute bottom-0 left-0 h-[3px] bg-orange-500 ${groupActive(g) ? "w-full" : "w-0"}`} />
+                  </button>
+                  {/* The pt bridges the gap between the button and the panel while hovering. */}
+                  <div
+                    id={`nav-${g.name}`}
+                    className={`absolute left-1/2 top-full z-50 w-72 !max-w-none -translate-x-1/2 pt-3 transition duration-150 ${openGroup === g.name ? "visible opacity-100" : "invisible opacity-0 pointer-events-none"}`}
+                  >
+                    <div className="overflow-hidden rounded-[3px] border border-white/10 bg-black/95 p-2 shadow-2xl backdrop-blur">
+                      {(g.items || []).map((item) => {
+                        const cls = `block rounded-[3px] px-3 py-2.5 transition-colors ${isActive(item.href) ? "bg-orange-500/10" : "hover:bg-white/5"}`
+                        const inner = (
+                          <>
+                            <span className={`block text-sm font-semibold ${isActive(item.href) ? "text-orange-500" : "text-white"}`}>{item.name}</span>
+                            {item.sub && <span className="block text-xs text-white/50">{item.sub}</span>}
+                          </>
+                        )
+                        return item.external || item.href.startsWith("/kunskapsbank") ? (
+                          <a key={item.href} href={item.href} className={cls} onClick={() => setOpenGroup(null)}>{inner}</a>
+                        ) : (
+                          <Link key={item.href} href={item.href} className={cls} onClick={() => setOpenGroup(null)}>{inner}</Link>
+                        )
+                      })}
+                    </div>
+                  </div>
+                </div>
+              ),
+            )}
             {shopVisible ? (
               <Link
                 href={SHOP_URL}
@@ -171,9 +263,6 @@ function Header() {
               >
                 <ShoppingBag className="h-4 w-4" />
                 <span>Butik</span>
-                <span className="rounded-sm bg-black/10 px-2 py-0.5 text-[10px] uppercase tracking-[0.2em] text-black/70">
-                  Hämta lokalt
-                </span>
               </Link>
             ) : (
               <span
@@ -208,22 +297,30 @@ function Header() {
         <div className="h-full overflow-y-auto overscroll-contain bg-black border-t border-gray-800">
           <div className="container mx-auto px-4 py-6">
             <nav className="flex flex-col gap-1">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`relative text-lg font-medium py-3 px-4 rounded-[3px] transition-all duration-200
-                    ${
-                      isActive(link.href)
-                        ? "text-orange-500 bg-orange-500/10"
-                        : "text-white hover:text-gray-300 hover:bg-white/5"
-                    }
-                  `}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {link.name}
-                </Link>
-              ))}
+              {navGroups.map((g) =>
+                g.href ? (
+                  <Link
+                    key={g.name}
+                    href={g.href}
+                    className={`relative text-lg font-medium py-3 px-4 rounded-[3px] transition-all duration-200 ${groupActive(g) ? "text-orange-500 bg-orange-500/10" : "text-white hover:text-gray-300 hover:bg-white/5"}`}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {g.name}
+                  </Link>
+                ) : (
+                  <div key={g.name} className="mt-3">
+                    <p className="px-4 pb-1 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/40">{g.name}</p>
+                    {(g.items || []).map((item) => {
+                      const cls = `block text-lg font-medium py-2.5 px-4 rounded-[3px] transition-all duration-200 ${isActive(item.href) ? "text-orange-500 bg-orange-500/10" : "text-white hover:text-gray-300 hover:bg-white/5"}`
+                      return item.external || item.href.startsWith("/kunskapsbank") ? (
+                        <a key={item.href} href={item.href} className={cls} onClick={() => setIsMenuOpen(false)}>{item.name}</a>
+                      ) : (
+                        <Link key={item.href} href={item.href} className={cls} onClick={() => setIsMenuOpen(false)}>{item.name}</Link>
+                      )
+                    })}
+                  </div>
+                ),
+              )}
             </nav>
 
             {shopVisible ? (

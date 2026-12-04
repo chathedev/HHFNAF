@@ -7,9 +7,11 @@ const __dirname = path.dirname(__filename);
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
+  // No Next.js "N" badge in the corner of the staging (next dev) site.
+  devIndicators: false,
   // `next dev` (staging) served under the lyrnet-only names from staging-site, e.g.
   // www.staging.harnosandshf.se. Only affects the dev server; production ignores it.
-  allowedDevOrigins: ['*.staging.harnosandshf.se', 'www-staging.harnosandshf.se', '10.44.0.11'],
+  allowedDevOrigins: ['*.staging.harnosandshf.se', 'www-staging.harnosandshf.se', 'panel-staging.harnosandshf.se', '10.44.0.11'],
   typescript: {
     ignoreBuildErrors: true,
   },

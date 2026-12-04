@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 
 import { getClubTeams } from "@/lib/club-teams"
+import { OM_OSS_PUBLIC } from "@/lib/om-oss"
 
 export const revalidate = 3600
 
@@ -15,6 +16,8 @@ export async function GET() {
     { url: "/tabeller", priority: "0.7", changefreq: "daily" },
     { url: "/scout", priority: "0.7", changefreq: "daily" },
     { url: "/partners", priority: "0.5", changefreq: "monthly" },
+    // Only once it is public (lib/om-oss.ts). The knowledge base is not listed until it is released.
+    ...(OM_OSS_PUBLIC ? [{ url: "/om-oss", priority: "0.6", changefreq: "monthly" }] : []),
     { url: "/links", priority: "0.6", changefreq: "monthly" },
   ]
 

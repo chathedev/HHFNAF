@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { OM_OSS_PUBLIC, isPublicHost } from "@/lib/om-oss"
+import { kbAllowedOnHost } from "@/lib/kunskapsbank"
 
 const OM_OSS_404 = `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Sidan hittades inte | Härnösands HF</title><style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#fff;color:#111;display:grid;place-items:center;min-height:100vh;text-align:center;padding:16px}h1{font-size:2rem;margin:0 0 8px}p{color:#555;margin:0 0 24px}a{display:inline-block;background:#f97316;color:#fff;text-decoration:none;font-weight:600;padding:10px 20px;border-radius:3px}</style></head><body><main><h1>Sidan hittades inte</h1><p>Sidan du letar efter finns inte.</p><a href="/">Till startsidan</a></main></body></html>`
 import type { NextRequest } from "next/server"
@@ -53,11 +54,19 @@ async function teamRoute(request: NextRequest, rawId: string) {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
+  // Host only: nginx sets it to $host; X-Forwarded-Host can be forged by the client.
+  const host = String(request.headers.get("host") || "").split(":")[0].toLowerCase()
+
+  // Not public yet (KB_PUBLIC in lib/kunskapsbank.ts): a real 404 for the knowledge base on every
+  // host but staging, including Next's internal image optimizer requests (empty Host).
+  if ((pathname === "/kunskapsbank" || pathname.startsWith("/kunskapsbank/")) && !kbAllowedOnHost(host)) {
+    return new NextResponse(OM_OSS_404, { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } })
+  }
 
   // Om oss is not public yet (lib/om-oss.ts): a real 404 on the public site, before any
   // rendering starts (the page itself streams, so a notFound() there would answer 200).
   if (!OM_OSS_PUBLIC && (pathname === "/om-oss" || pathname.startsWith("/om-oss/"))) {
-    if (isPublicHost(request.headers.get("x-forwarded-host") || request.headers.get("host"))) {
+    if (isPublicHost(request.headers.get("host"))) {
       // A plain 404 straight from the proxy. A rewrite to a missing route was fetched over
       // https://localhost behind the production proxy and failed with a 500.
       return new NextResponse(OM_OSS_404, {
