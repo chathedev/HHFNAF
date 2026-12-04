@@ -6,7 +6,7 @@ import { useKampenHref } from "@/lib/use-kampen-href"
 
 // News card for Handbollskampen on the home page. On the public site it renders only while the
 // camp's sales are open (status from the server, see lib/kampen.ts) and nothing otherwise, so a
-// closed camp leaves no gap. Staging always shows it as a preview.
+// closed camp leaves no gap. Staging follows the same switch, linked to the staging camp.
 export function KampenCard({ status }: { status?: KampenStatus | null }) {
   const href = useKampenHref(status)
   if (!href) return null

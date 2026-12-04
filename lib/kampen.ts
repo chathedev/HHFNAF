@@ -1,8 +1,8 @@
 // Handbollskampen, the club's summer camp (own service /root/hhf-kampen, pm2 hhf-kampen).
 // The news card on the home page follows the camp's own sales status: on the public site it
 // shows only while sales are open (GET /api/public/status on the camp service, read server side
-// by lib/kampen-status.ts, at most 90 s old, and rendered into the home page HTML). Staging always
-// shows it as a preview, linked to the camp's staging address.
+// by lib/kampen-status.ts, at most 3 s old, and rendered into the home page HTML). Staging follows
+// the same switch, linked to the camp's staging address.
 
 export type KampenStatus = { open: boolean; url: string | null }
 export const KAMPEN_CLOSED: KampenStatus = { open: false, url: null }
@@ -25,12 +25,13 @@ export function kampenPublicHref(status: KampenStatus | null | undefined): strin
 }
 
 // Where the card links for a given site hostname, or null when the card should not show.
+// Every host follows the sales switch in the camp admin (closed = no card anywhere); staging
+// hosts link to the camp's staging copy instead of the public site.
 export function kampenHrefFor(hostname: string, status: KampenStatus | null | undefined): string | null {
+  if (!status?.open) return null
   const host = hostname.toLowerCase()
-  // Staging previews (lyrnet name and the share link): always shown, linked to the camp's staging.
   if (/^[a-z0-9-]+-staging\.harnosandshf\.se$/.test(host)) return "https://kampen-staging.harnosandshf.se/"
   if (/(^|\.)staging\.harnosandshf\.se$/.test(host)) return "https://kampen.staging.harnosandshf.se/"
   if (host === "localhost" || host === "127.0.0.1") return "https://kampen.staging.harnosandshf.se/"
-  // The public site (and anything else): only while the camp's sales are open.
   return kampenPublicHref(status)
 }
