@@ -434,14 +434,14 @@ export function TeamUpcomingMatch({ teamLabels }: TeamUpcomingMatchProps) {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-[3px] transition-colors"
-              title={getMatchWatchLabel(status)}
+              title={getMatchWatchLabel(status, nextMatch.streamLive)}
             >
               <img
                 src="/handbollplay_mini.png"
                 alt=""
                 className="h-4 w-4 brightness-0 invert"
               />
-              {getMatchWatchLabel(status)}
+              {getMatchWatchLabel(status, nextMatch.streamLive)}
             </a>
           )}
         </div>

@@ -291,7 +291,7 @@ function MatchCardInner({ match, hasClientMatchData, showDate = false, onOpen, o
                   className="inline-flex items-center gap-1.5 text-slate-900 underline-offset-4 hover:underline"
                 >
                   <img src="/handbollplay_mini.png" alt="" className="h-3.5 w-3.5 brightness-0" />
-                  {streamCountdown ? `Sänds ${streamCountdown}` : getMatchWatchLabel(status)}
+                  {streamCountdown ? `Sänds ${streamCountdown}` : getMatchWatchLabel(status, match.streamLive)}
                 </a>
               )}
               {scoutHref && (

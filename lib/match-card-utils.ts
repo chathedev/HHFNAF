@@ -117,8 +117,12 @@ export const getProviderHelperText = (match: NormalizedMatch) => {
   return "Spelas i ProCup"
 }
 
-export const getMatchWatchLabel = (status: string) => {
-  return status === "finished" ? "Se repris" : "Se match"
+// streamLive false = the stream slot exists on HandbollPlay but no video is coming in yet
+// (nobody at the hall has started sending). Then the button says so instead of "Se match".
+export const getMatchWatchLabel = (status: string, streamLive?: boolean | null) => {
+  if (status === "finished") return "Se repris"
+  if ((status === "live" || status === "halftime") && streamLive === false) return "Väntar på sändning"
+  return "Se match"
 }
 
 const parseScore = (result?: string) => {

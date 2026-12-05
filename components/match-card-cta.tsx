@@ -28,7 +28,7 @@ export function MatchCardCTA({ match, status }: { match: NormalizedMatch; status
             alt="HandbollPlay"
             className="h-4 w-4"
           />
-          <span>{getMatchWatchLabel(status)}</span>
+          <span>{getMatchWatchLabel(status, match.streamLive)}</span>
         </a>
       )}
     </div>

@@ -568,7 +568,7 @@ export function HomePageClient({ initialData, kampen }: { initialData?: Enhanced
                 onClick={(event) => event.stopPropagation()}
                 className="text-xs font-medium text-slate-500 underline-offset-2 transition hover:text-slate-900 hover:underline"
               >
-                {getMatchWatchLabel(status)}
+                {getMatchWatchLabel(status, match.streamLive)}
               </a>
             ) : canOpenTimeline ? (
               <button
@@ -736,7 +736,7 @@ export function HomePageClient({ initialData, kampen }: { initialData?: Enhanced
                   onClick={(event) => event.stopPropagation()}
                   className="text-xs font-medium text-slate-500 underline-offset-2 hover:text-slate-900 hover:underline"
                 >
-                  {getMatchWatchLabel(status)}
+                  {getMatchWatchLabel(status, match.streamLive)}
                 </a>
               ) : canOpenTimeline ? (
                 <button

@@ -44,6 +44,7 @@ type ApiMatchLike = {
   timelineMode?: "full" | "score_only" | string
   timelineUnavailableReason?: string | null
   hasStream?: boolean
+  streamLive?: boolean | null
   streamProvider?: string | null
   statusLabel?: string
   resultState?: "available" | "not_started" | "live_pending" | "pending"
@@ -340,6 +341,7 @@ const normalizeMatch = (match: ApiMatchLike): NormalizedMatch | null => {
     timelineMode: match.timelineMode,
     timelineUnavailableReason: match.timelineUnavailableReason ?? null,
     hasStream: match.hasStream ?? match.dataAvailability?.stream ?? Boolean(match.playUrl),
+    streamLive: typeof match.streamLive === "boolean" ? match.streamLive : null,
     streamProvider: match.streamProvider ?? match.dataAvailability?.streamProvider ?? null,
     statusLabel: match.statusLabel ?? match.display?.statusLabel ?? buildStatusLabel(derivedStatus),
     resultState: match.resultState ?? match.dataAvailability?.resultState,

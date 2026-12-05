@@ -1741,7 +1741,9 @@ export function MatchFeedModal({
                           const left = matchData?.date instanceof Date ? formatCountdown(matchData.date.getTime(), countdownNow) : null
                           return left ? `Sänds ${left}` : "Se match"
                         })()
-                      : "Se live"}
+                      : matchData?.streamLive === false
+                        ? "Väntar på sändning"
+                        : "Se live"}
                 </a>
               )}
               {scoutHref && (

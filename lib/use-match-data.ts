@@ -158,6 +158,7 @@ type ApiMatch = {
   timelineMode?: "full" | "score_only" | string
   timelineUnavailableReason?: string | null
   hasStream?: boolean
+  streamLive?: boolean | null
   streamProvider?: string | null
   statusLabel?: string
   resultState?: MatchResultState
@@ -206,6 +207,7 @@ export type NormalizedMatch = {
   timelineMode?: "full" | "score_only" | string
   timelineUnavailableReason?: string | null
   hasStream?: boolean
+  streamLive?: boolean | null
   streamProvider?: string | null
   statusLabel?: string
   resultState?: MatchResultState
@@ -877,6 +879,7 @@ const normalizeMatch = (match: ApiMatch): NormalizedMatch | null => {
     timelineMode: match.timelineMode,
     timelineUnavailableReason: match.timelineUnavailableReason ?? null,
     hasStream: match.hasStream ?? match.dataAvailability?.stream ?? Boolean(match.playUrl),
+    streamLive: typeof match.streamLive === "boolean" ? match.streamLive : null,
     streamProvider: match.streamProvider ?? match.dataAvailability?.streamProvider ?? null,
     statusLabel: statusRegressionBlocked
       ? buildStatusLabel(derivedStatus)
@@ -1373,6 +1376,7 @@ const createMatchDataChannel = () => {
     timelineMode: match.timelineMode,
     timelineUnavailableReason: match.timelineUnavailableReason,
     hasStream: match.hasStream,
+    streamLive: match.streamLive,
     streamProvider: match.streamProvider,
     statusLabel: match.statusLabel,
     resultState: match.resultState,
