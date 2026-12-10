@@ -1,0 +1,130 @@
+{
+  "_about": "Föreningens grunddokument. Länkas bara när en godkänd version finns i Webben-mappen på Drive för rätt målgrupp. match = ord som ska finnas i dokumentets namn i Webben. testHref = tillfällig testlänk, visas bara i förhandsvisningen.",
+  "documents": [
+    {
+      "key": "livscykeln",
+      "title": "Livscykel HHF",
+      "audiences": [
+        "alla"
+      ],
+      "match": [
+        "livscykel"
+      ],
+      "testHref": "https://docs.google.com/spreadsheets/d/1XUcX-LHWRG-nO0Jm6nqFAaGVJwd05OQMGqc0b32BIbI/edit"
+    },
+    {
+      "key": "styrelsemoten",
+      "title": "Styrelsemöten",
+      "audiences": [
+        "alla"
+      ],
+      "match": [
+        "styrelsemöte",
+        "styrelseprotokoll"
+      ],
+      "testHref": "https://docs.google.com/document/d/1Uz2HesbY64Q3oh3iNhWu55WQkKcBoY6dS5in9FqRXO4/edit"
+    },
+    {
+      "key": "tranarinformation",
+      "title": "Tränarinformation HHF",
+      "audiences": [
+        "ledare",
+        "spelare",
+        "foraldrar"
+      ],
+      "match": [
+        "tränarinformation"
+      ],
+      "testHref": "https://docs.google.com/document/d/1BbkPrb4q6fz8G12kLdqEXqEqPE2L21eJ/edit"
+    },
+    {
+      "key": "code-of-conduct",
+      "title": "Code of Conduct för ledare",
+      "audiences": [
+        "alla"
+      ],
+      "match": [
+        "code of conduct",
+        "uppförandekod"
+      ],
+      "testHref": "https://docs.google.com/document/d/1GT8fP2y_QvLDv3zDtQmJckoKSyQn0ApY/edit"
+    },
+    {
+      "key": "roller-inom-laget",
+      "title": "Roller inom laget",
+      "audiences": [
+        "ledare",
+        "foraldrar"
+      ],
+      "match": [
+        "roller inom laget"
+      ],
+      "testHref": "https://docs.google.com/document/d/1RLoCk7az-R99d5fKmKL_SVHnri0_x-iJ/edit"
+    },
+    {
+      "key": "resepolicy",
+      "title": "Resepolicy",
+      "audiences": [
+        "alla"
+      ],
+      "match": [
+        "resepolicy"
+      ],
+      "testHref": "https://docs.google.com/document/d/1FgbAxwT_JDQPAxecCAyrIcojfuWO_efQ/edit"
+    },
+    {
+      "key": "arshjul",
+      "title": "Sportkommitténs årshjul",
+      "audiences": [
+        "ledare"
+      ],
+      "match": [
+        "årshjul"
+      ],
+      "testHref": "https://docs.google.com/spreadsheets/d/1w40yukM2OpeUkkirsOG-jhUfg7KftQdG/edit"
+    },
+    {
+      "key": "ekonomi",
+      "title": "Så fungerar ekonomin i HHF",
+      "audiences": [
+        "alla"
+      ],
+      "internal": "/kunskapsbank/ekonomi"
+    },
+    {
+      "key": "foreningsklader",
+      "title": "Beställa föreningskläder",
+      "audiences": [
+        "alla"
+      ],
+      "match": [
+        "föreningskläder"
+      ],
+      "internal": "/kunskapsbank/foreningsklader"
+    },
+    {
+      "key": "folkbildning-guide",
+      "title": "Folkbildning och utbildning i Idrottsarenan (RF-SISU)",
+      "audiences": [
+        "ledare"
+      ],
+      "match": [
+        "Folkbildning och utbildning"
+      ]
+    }
+  ],
+  "external": [
+    {
+      "title": "Svenska Handbollförbundet",
+      "href": "https://www.svenskhandboll.se/"
+    },
+    {
+      "title": "Riksidrottsförbundet",
+      "href": "https://www.rf.se/"
+    },
+    {
+      "title": "Laget.se, HHF",
+      "href": "https://www.laget.se/HarnosandsHF/"
+    }
+  ]
+}

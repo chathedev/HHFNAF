@@ -145,6 +145,7 @@ function Header() {
       items: [
         ...(showOmOss ? [{ name: "Om oss", href: "/om-oss", sub: "Historia, styrelse och värdegrund" }] : []),
         ...(kbHref ? [{ name: "Kunskapsbank", href: kbHref, sub: "För föräldrar, spelare och tränare", external: !kbHref.startsWith("/") }] : []),
+        ...(kbHref && kbHref.startsWith("/") ? [{ name: "Föreningskläder", href: "/kunskapsbank/foreningsklader", sub: "Beställ lagets kläder hos Intersport" }] : []),
         { name: "Partners", href: "/partners", sub: "Företagen som stöttar oss" },
         { name: "Kontakt", href: "/kontakt", sub: "Mejl och kontaktformulär" },
       ],

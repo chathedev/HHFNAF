@@ -4,8 +4,24 @@ import { useState } from "react"
 import { ArrowUpRight } from "lucide-react"
 import type { KbAge } from "@/lib/kunskapsbank-data"
 
+type Resolved = { label: string; href: string; external: boolean; status?: string; hidden?: boolean }
+
+// One link in the site's style; a temporary test link (preview only) is labelled as such.
+export function KbLinkItem({ l }: { l: Resolved }) {
+  return (
+    <a href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:underline">
+      {l.label} {l.external && <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />}
+      {l.status === "test" && (
+        <span className="ml-1 rounded-[3px] bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-800" title="Tillfällig testlänk. Byts mot den godkända versionen i Webben-mappen och visas inte på den publika sidan.">
+          Testlänk
+        </span>
+      )}
+    </a>
+  )
+}
+
 // "Vad gäller för åldersgruppen?": one age group at a time, the site's square buttons.
-export function AgePicker({ ages, links }: { ages: (KbAge & { resolved?: { label: string; href: string; external: boolean }[] })[]; links?: { label: string; href: string; external: boolean }[] }) {
+export function AgePicker({ ages, links }: { ages: (KbAge & { resolved?: Resolved[] })[]; links?: Resolved[] }) {
   const [index, setIndex] = useState(0)
   const age = ages[index]
   if (!age) return null
@@ -36,22 +52,18 @@ export function AgePicker({ ages, links }: { ages: (KbAge & { resolved?: { label
           ))}
         </div>
         {age.note && <p className="mt-4 text-sm text-gray-500">{age.note}</p>}
-        {age.resolved && age.resolved.length > 0 && (
+        {age.resolved && age.resolved.some((l) => !l.hidden) && (
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-            {age.resolved.map((l) => (
-              <a key={l.href + l.label} href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:underline">
-                {l.label} {l.external && <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />}
-              </a>
+            {age.resolved.filter((l) => !l.hidden).map((l) => (
+              <KbLinkItem key={l.href + l.label} l={l} />
             ))}
           </div>
         )}
       </div>
-      {links && links.length > 0 && (
+      {links && links.some((l) => !l.hidden) && (
         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-          {links.map((l) => (
-            <a key={l.href + l.label} href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:underline">
-              {l.label} {l.external && <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />}
-            </a>
+          {links.filter((l) => !l.hidden).map((l) => (
+            <KbLinkItem key={l.href + l.label} l={l} />
           ))}
         </div>
       )}

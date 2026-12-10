@@ -1,0 +1,167 @@
+{
+  "_about": "Lagkassör-lathunden och systemguiden för Digitala Lagkassan (Jonas 2026-12-10). matte:true = ska stämmas av med Matte före publicering. Utanför förhandsvisningen visas sidorna först när status är tom och inga matte-markeringar finns kvar. Visa aldrig saldon, kvitton eller bokföringsunderlag.",
+  "status": "Utkast. Ska stämmas av med Matte före publicering: vilka betalningar som går i vilken tjänst, vem som ger behörighet, attestgränser och när underlag lämnas till föreningens ekonomi.",
+  "services": {
+    "title": "Två olika tjänster",
+    "lead": "HHF har två olika tjänster som båda handlar om lagkassa. De är inte samma sak och ska inte blandas ihop.",
+    "dlk": {
+      "id": "digitala-lagkassan",
+      "title": "Digitala Lagkassan",
+      "text": "Leverantörens egen tjänst med egen inloggning. Steg-för-steg-guiden för lagkassören finns här i kunskapsbanken.",
+      "href": "/kunskapsbank/ledare/systemguider/digitala-lagkassan",
+      "label": "Till guiden för Digitala Lagkassan"
+    },
+    "laget": {
+      "id": "lagkassan-laget-se",
+      "title": "Lagkassan i laget.se",
+      "text": "Lagkassan som ligger i laget.se. En egen steg-för-steg-guide för den tjänsten finns inte än.",
+      "placeholder": "Guide för Lagkassan i laget.se: ska läggas in.",
+      "external": { "label": "Härnösands HF på laget.se", "href": "https://www.laget.se/HarnosandsHF/" }
+    },
+    "which": "Vilka betalningar som ska gå i vilken av de två tjänsterna ska stämmas av med Matte innan guiden publiceras."
+  },
+  "lathund": {
+    "title": "Lagkassör: lathund",
+    "lead": "Vad lagkassören ansvarar för före, under och efter säsongen, vem som ordnar behörighet och när underlag lämnas till föreningens ekonomi. Varje uppgift länkar direkt till rätt steg i systemguiden.",
+    "example": {
+      "eyebrow": "Vanligt exempel",
+      "title": "Jag vill ersätta ett utlägg",
+      "intro": "Någon i laget har lagt ut egna pengar och ska få tillbaka dem. Så hittar du rätt, från mobilen:",
+      "steps": [
+        "Läs vad som gäller för utlägg i lathunden nedan.",
+        "Gå vidare till steget Hantera utlägg i guiden.",
+        "Öppna Digitala Lagkassan hos leverantören och gör uppgiften där."
+      ],
+      "href": "/kunskapsbank/ledare/systemguider/digitala-lagkassan#utlagg",
+      "label": "Gå direkt till steget Hantera utlägg"
+    },
+    "phases": [
+      {
+        "id": "fore",
+        "title": "Före säsongen",
+        "tasks": [
+          {
+            "id": "behorighet",
+            "title": "Ordna behörighet",
+            "text": "Du behöver behörighet i Digitala Lagkassan för att kunna arbeta i lagets kassa.",
+            "matte": "Vem som ordnar behörigheten och vad som gäller för attest ska stämmas av med Matte.",
+            "contact": "Kontakt för behörighet: ska läggas in",
+            "step": { "id": "inloggning", "label": "Logga in och hitta rätt lag" }
+          },
+          {
+            "id": "ratt-lag",
+            "title": "Logga in och hitta rätt lag",
+            "text": "Logga in hos leverantören och hitta lagets kassa.",
+            "step": { "id": "inloggning", "label": "Logga in och hitta rätt lag" }
+          },
+          {
+            "id": "ratt-tjanst",
+            "title": "Veta vilken tjänst en betalning hör till",
+            "text": "Digitala Lagkassan och Lagkassan i laget.se är två olika tjänster.",
+            "matte": "Vilka betalningar som ska gå i vilken tjänst ska stämmas av med Matte.",
+            "step": { "id": "tjanster", "label": "Två olika tjänster", "page": "/kunskapsbank/ledare/systemguider" }
+          }
+        ]
+      },
+      {
+        "id": "under",
+        "title": "Under säsongen",
+        "tasks": [
+          {
+            "id": "inbetalningar",
+            "title": "Stämma av inbetalningar",
+            "text": "Enligt utkastet Så fungerar ekonomin i HHF samlar lagkassören in medlems- och träningsavgifter från lagets familjer och betalar sedan till föreningen.",
+            "source": "Utkast som ska bekräftas.",
+            "matte": "Om och hur det gäller i Digitala Lagkassan, och vilka inbetalningar som går i vilken tjänst, ska stämmas av med Matte.",
+            "step": { "id": "inbetalningar", "label": "Stäm av inbetalningar" }
+          },
+          {
+            "id": "utlagg",
+            "title": "Hantera utlägg",
+            "text": "Enligt utkastet Så fungerar ekonomin i HHF får den som lägger ut pengar för laget tillbaka dem från lagkassan mot kvitto.",
+            "source": "Utkast som ska bekräftas.",
+            "matte": "Om och hur det gäller i Digitala Lagkassan, samt attestgränser och vem som attesterar, ska stämmas av med Matte.",
+            "step": { "id": "utlagg", "label": "Hantera utlägg" }
+          }
+        ]
+      },
+      {
+        "id": "efter",
+        "title": "Efter säsongen",
+        "tasks": [
+          {
+            "id": "bokforing",
+            "title": "Ta fram bokföringsunderlag",
+            "text": "Underlaget tas fram i Digitala Lagkassan.",
+            "step": { "id": "bokforing", "label": "Ta fram bokföringsunderlag" }
+          },
+          {
+            "id": "lamna-underlag",
+            "title": "Lämna underlag till föreningens ekonomi",
+            "text": "Underlaget lämnas till föreningens ekonomi.",
+            "matte": "När underlaget ska lämnas till föreningens ekonomi ska stämmas av med Matte.",
+            "contact": "Kontakt på föreningens ekonomi: ska läggas in",
+            "step": { "id": "bokforing", "label": "Ta fram bokföringsunderlag" }
+          }
+        ]
+      }
+    ],
+    "privacy": "Den här sidan visar aldrig saldon, kvitton eller bokföringsunderlag. De finns bara i Digitala Lagkassan, bakom din egen inloggning."
+  },
+  "guide": {
+    "title": "Digitala Lagkassan: steg för steg",
+    "lead": "En guide för lagkassören. Välj vad du ska göra, läs vad som gäller och gå vidare till tjänsten.",
+    "who": "För lagkassörer och ledare som arbetar i lagets kassa i Digitala Lagkassan.",
+    "approved": "HHF:s godkända rutin hämtas från Webbfoldern och är inte inlagd än.",
+    "vendor": {
+      "title": "Leverantörens egna sidor",
+      "lead": "Länkarna går direkt till Digitala Lagkassan.",
+      "links": [
+        { "label": "Logga in i Digitala Lagkassan", "href": "https://app.digitalalagkassan.se/login", "primary": true },
+        { "label": "Kom igång", "href": "https://www.digitalalagkassan.se/komigang" },
+        { "label": "Frågor och svar", "href": "https://www.digitalalagkassan.se/fragor-och-svar" },
+        { "label": "Leverantörens kunskapsbank och checklistor", "href": "https://www.digitalalagkassan.se/kunskapsbank" }
+      ],
+      "placeholder": "Leverantörens steg-för-steg-instruktioner per uppgift: direktlänkar ska läggas in."
+    },
+    "steps": [
+      {
+        "id": "inloggning",
+        "title": "Logga in och hitta rätt lag",
+        "text": "Logga in i Digitala Lagkassan och hitta lagets kassa.",
+        "matte": "Vem som ger behörighet ska stämmas av med Matte.",
+        "contact": "Kontakt för behörighet: ska läggas in",
+        "go": { "label": "Logga in i Digitala Lagkassan", "href": "https://app.digitalalagkassan.se/login" }
+      },
+      {
+        "id": "inbetalningar",
+        "title": "Stäm av inbetalningar",
+        "text": "Här stämmer du av lagets inbetalningar i Digitala Lagkassan.",
+        "matte": "Vilka betalningar som ska gå i Digitala Lagkassan och vilka som ska gå i Lagkassan i laget.se ska stämmas av med Matte.",
+        "go": { "label": "Öppna Digitala Lagkassan", "href": "https://app.digitalalagkassan.se/login" }
+      },
+      {
+        "id": "utlagg",
+        "title": "Hantera utlägg",
+        "text": "Enligt utkastet Så fungerar ekonomin i HHF får den som lägger ut pengar för laget tillbaka dem från lagkassan mot kvitto.",
+        "source": "Utkast som ska bekräftas.",
+        "matte": "Om och hur det gäller i Digitala Lagkassan, samt behörighet och attestgränser för utlägg, ska stämmas av med Matte.",
+        "go": { "label": "Öppna Digitala Lagkassan", "href": "https://app.digitalalagkassan.se/login" }
+      },
+      {
+        "id": "bokforing",
+        "title": "Ta fram bokföringsunderlag",
+        "text": "Ta fram underlaget i Digitala Lagkassan och lämna det till föreningens ekonomi.",
+        "matte": "När underlaget ska lämnas till föreningens ekonomi ska stämmas av med Matte.",
+        "contact": "Kontakt på föreningens ekonomi: ska läggas in",
+        "go": { "label": "Öppna Digitala Lagkassan", "href": "https://app.digitalalagkassan.se/login" }
+      }
+    ],
+    "example": {
+      "title": "Exempel: ersätta ett utlägg från mobilen",
+      "text": "Börja i lathunden för Lagkassör, tryck på Hantera utlägg och gå vidare hit till steget Hantera utlägg. Därifrån öppnar du Digitala Lagkassan.",
+      "href": "/kunskapsbank/ledare/roller/lagkassor#utlagg",
+      "label": "Till lathunden för Lagkassör"
+    }
+  }
+}

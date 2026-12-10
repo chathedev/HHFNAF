@@ -1,0 +1,153 @@
+{
+  "title": "Så fungerar ekonomin i HHF",
+  "season": "2026–2027",
+  "status": "Utkast. Stäms av med ekonomiansvarig före publicering, särskilt cup och USM, extra bidrag, licenser och fakturering.",
+  "lead": "Vad familjen betalar, vad föreningen bekostar och hur lagets egen ekonomi fungerar. Samma uppgifter visas här och på varje lagsida, så de bara behöver uppdateras på ett ställe.",
+  "family": {
+    "title": "Det här betalar familjen",
+    "items": [
+      {
+        "title": "Medlemsavgift",
+        "text": "350 kr per aktiv, eller 500 kr per familj. Betalas av alla aktiva, från handbollslek till seniorlagen, och av ledare, tränare och styrelse."
+      },
+      {
+        "title": "Träningsavgift",
+        "text": "Beror på födelseår, från 0 kr för de yngsta till 2 000 kr för juniorer. Äldre lag får fler träningstider och större hallar, därför ökar avgiften med åldern.",
+        "fees": true
+      },
+      {
+        "title": "Laglicens",
+        "text": "Betalas av spelare från det år de fyller 15. Beloppet sätts när fakturan från Svenska Handbollförbundet har fördelats på lagen.",
+        "verify": true
+      }
+    ],
+    "extraTitle": "Kostnader som kan tillkomma",
+    "extra": [
+      {
+        "text": "Egen del vid cup eller läger, till exempel mat och boende, om laget har bestämt det och lagkassan inte räcker.",
+        "verify": true
+      },
+      {
+        "text": "Föreningskläder, som beställs via föreningsshopen hos Intersport.",
+        "href": "/kunskapsbank/foreningsklader",
+        "label": "Föreningskläder"
+      },
+      {
+        "text": "Försäljning eller arbetsinsatser som laget eller föreningen beslutar om, till exempel vid hemmamatcher.",
+        "verify": true
+      }
+    ]
+  },
+  "club": {
+    "title": "Det här bekostar föreningen",
+    "items": [
+      "Hallhyra",
+      "Tränare",
+      "Bollar",
+      "Medicinväska",
+      "Försäkringar",
+      "Kansli",
+      "Utbildning"
+    ]
+  },
+  "grant": {
+    "title": "Lagbidraget",
+    "intro": "Varje lag får ett lagbidrag från föreningen och ansvarar själv för sin lagkassa. Bidraget ersätter tidigare reseersättning, domarsubventioner och cupbidrag.",
+    "how": "Antal spelare i laget gånger beloppet för åldersgruppen.",
+    "when": "I två omgångar: först när lagets tränings- och medlemsavgifter är inbetalda, sedan efter juluppehållet.",
+    "use": "Resor, anmälningsavgifter och domare.",
+    "notUse": "Det som föreningen bekostar, se listan ovan.",
+    "extraNote": "Eventuella extra bidrag, till exempel vid USM eller långa resor, beslutas av styrelsen.",
+    "extraVerify": true,
+    "juniorVerify": true
+  },
+  "treasurer": {
+    "title": "För ledare och lagkassörer",
+    "steps": [
+      {
+        "title": "Samla in avgifterna",
+        "text": "Lagkassören samlar in medlems- och träningsavgifter från lagets familjer och betalar sedan till föreningen. Lagbidragets första del betalas ut när det är klart."
+      },
+      {
+        "title": "Inköp",
+        "text": "Stäm av större inköp med lagets ledare innan ni köper. Spara alltid kvitto eller faktura.",
+        "verify": true
+      },
+      {
+        "title": "Utlägg",
+        "text": "Den som lägger ut pengar för laget får tillbaka dem från lagkassan mot kvitto. Lagkassören för en enkel lista över in- och utbetalningar.",
+        "verify": true
+      },
+      {
+        "title": "Fakturor till föreningen",
+        "text": "Fakturor som gäller föreningen, till exempel licenser, går till föreningens kassör. Fakturor som gäller laget, till exempel cupanmälan, betalas av lagkassan.",
+        "verify": true
+      }
+    ]
+  },
+  "example": {
+    "title": "Exempel: laget åker på cup",
+    "intro": "Ett räkneexempel med påhittade belopp, för att visa vem som betalar vad. Ett U14-lag med 14 spelare.",
+    "rows": [
+      {
+        "what": "Lagbidrag för säsongen",
+        "amount": "{grant}",
+        "who": "Föreningen till lagkassan"
+      },
+      {
+        "what": "Anmälningsavgift till cupen",
+        "amount": "3 500 kr",
+        "who": "Lagkassan"
+      },
+      {
+        "what": "Buss tur och retur",
+        "amount": "9 000 kr",
+        "who": "Lagkassan"
+      },
+      {
+        "what": "Boende och mat",
+        "amount": "900 kr per spelare",
+        "who": "Familjen, om lagkassan inte räcker",
+        "verify": true
+      },
+      {
+        "what": "Ledarnas resa och boende",
+        "amount": "Ingår",
+        "who": "Lagkassan",
+        "verify": true
+      }
+    ],
+    "outro": "Lagbidraget ersätter tidigare cupbidrag och ska bekosta resor, anmälningsavgifter och domare. Hur resten fördelas mellan lagkassan och familjerna stäms av med ekonomiansvarig.",
+    "players": 14,
+    "group": "U14",
+    "outroVerify": true
+  },
+  "groups": {
+    "U12": {
+      "notes": [
+        {
+          "text": "Laget spelar främst seriespel i närområdet och några cuper per säsong. Lagbidraget räcker oftast till resor och anmälningsavgifter.",
+          "verify": true
+        }
+      ]
+    },
+    "U14": {
+      "notes": []
+    },
+    "U16": {
+      "notes": [
+        {
+          "text": "USM: anmälan och resor betalas av lagkassan. Om extra bidrag kan sökas från föreningen stäms av med ekonomiansvarig.",
+          "verify": true
+        }
+      ]
+    }
+  },
+  "license": {
+    "all": "Alla spelare i laget betalar laglicens.",
+    "turning": "Laglicens betalas från det år spelaren fyller 15: {list}.",
+    "older": "Äldre spelare i laget betalar redan.",
+    "amount": "Beloppet kommer när förbundets faktura har fördelats på lagen.",
+    "verify": true
+  }
+}

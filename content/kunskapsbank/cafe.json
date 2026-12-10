@@ -1,0 +1,59 @@
+{
+  "_about": "Café-checklistan (Jonas 2026-12-10) och översikten Arbetsuppdrag. Vilka årskullar som har café: Livscykel HHF, raden Cafeansvar (åk 3 till åk 5). Årshjulet gick inte att läsa; stäms av. Inga passfördelningar finns här. contact:true = kontaktuppgift saknas och ska läggas in.",
+  "status": "Utkast. Källan för vilka årskullar som har cafépass är Livscykel HHF (raden Cafeansvar). Ska stämmas av mot Sportkommitténs årshjul, och checklistans innehåll och kontaktperson ska bekräftas av föreningen före publicering.",
+  "overview": {
+    "title": "Arbetsuppdrag",
+    "lead": "Insatser som lag och familjer gör för föreningen. Välj uppdrag för att se vad som gäller.",
+    "source": "Enligt Livscykel HHF. Vilka pass och datum som gäller för säsongen står inte här.",
+    "items": [
+      { "title": "Café", "when": "Åk 3 till åk 5 (9 till 12 år)", "href": "/kunskapsbank/arbetsuppdrag/cafe", "text": "Checklista för före, under och efter passet." },
+      { "title": "Försäljning rabatthäfte", "when": "Från åk 2 (8 till 9 år) till senior", "placeholder": "Instruktion ska läggas in" },
+      { "title": "Teatergarderob", "when": "Åk 6 till åk 8 (12 till 15 år)", "placeholder": "Instruktion ska läggas in" },
+      { "title": "Rawnice", "when": "Från åk 2 (8 till 9 år) till åk 3 på gymnasiet (18 till 19 år)", "placeholder": "Instruktion ska läggas in" },
+      { "title": "Stadsfesten", "when": "Från åk 9 (15 till 16 år) till senior", "placeholder": "Instruktion ska läggas in" },
+      { "title": "Coop event", "when": "Från åk 9 (15 till 16 år) till senior", "placeholder": "Instruktion ska läggas in" },
+      { "title": "Arrangemang A-lagsmatcher", "when": "Åk 9 och åk 1 på gymnasiet (15 till 17 år)", "placeholder": "Instruktion ska läggas in" }
+    ]
+  },
+  "cafe": {
+    "title": "Café: checklista för passet",
+    "lead": "Första gången eller tionde: här står vad som gäller före, under och efter ditt cafépass. Läs igenom i förväg, ha med dig sidan under passet.",
+    "who": "Enligt Livscykel HHF har åldersgrupperna från åk 3 till åk 5 cafeansvar. Vilket lag som har vilket pass och vilken dag bestäms av föreningen, inte här.",
+    "phases": [
+      {
+        "id": "fore",
+        "title": "Före passet",
+        "items": [
+          "Öppning och förberedelser.",
+          "Saknas något: se Kontakt längst ner."
+        ],
+        "matte": "Vad som ska göras i detalj ska fyllas i av föreningen."
+      },
+      {
+        "id": "under",
+        "title": "Under passet",
+        "items": [
+          "Betalning.",
+          "Allergeninformation."
+        ],
+        "matte": "Hur betalning och allergeninformation går till ska fyllas i av föreningen."
+      },
+      {
+        "id": "efter",
+        "title": "Efter passet",
+        "items": [
+          "Städning.",
+          "Stängning.",
+          "Överlämning."
+        ],
+        "matte": "Städning, stängning och vem man lämnar över till ska fyllas i av föreningen."
+      }
+    ],
+    "contact": {
+      "title": "Något saknas eller strular?",
+      "text": "Kontakta kontaktpersonen för caféet.",
+      "placeholder": "Kontakt: ska läggas in (namn och telefon)",
+      "fallback": { "label": "Föreningens kontakt", "href": "/kontakt" }
+    }
+  }
+}

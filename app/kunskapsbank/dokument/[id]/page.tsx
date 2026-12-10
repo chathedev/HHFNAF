@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "@/components/quiet-link"
 import { ArrowLeft, Download } from "lucide-react"
-import { getDoc } from "@/lib/kunskapsbank-data"
+import { headers } from "next/headers"
+import { docAudiences, getDoc, isPreviewHost } from "@/lib/kunskapsbank-data"
 
 export const dynamic = "force-dynamic"
 type Params = { id: string }
@@ -19,6 +20,8 @@ export default async function DokumentVisning({ params }: { params: Promise<Para
   const { id } = await params
   const doc = await getDoc(id)
   if (!doc) notFound()
+  // Unapproved documents (drafts, working material) open in the preview only.
+  if (docAudiences(doc.file) === null && !isPreviewHost((await headers()).get("host"))) notFound()
   const { file, html } = doc
   return (
     <div className="container px-4 md:px-6">

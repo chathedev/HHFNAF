@@ -1,13 +1,20 @@
 "use client"
 
 import Link from "@/components/quiet-link"
-import { ArrowRight, ShoppingBag, ShieldAlert } from "lucide-react"
+import { ArrowRight, Shirt, ShoppingBag, ShieldAlert } from "lucide-react"
 import { Header } from "@/components/header"
 import Footer from "@/components/footer"
 import { SHOP_URL, useShopStatus } from "@/components/shop-status-provider"
+import { useKbHref } from "@/lib/use-kb-href"
+
+// The club's Intersport team shop: kit for players, coaches and parents (Jonas 2026-12-09).
+// It is a different shop for a different audience, so it gets its own clear way in here.
+const TEAM_SHOP = "https://team.intersport.se/harnosands-handbollsforening"
 
 export default function ShopPage() {
   const { loading, shopVisible, maintenanceMessage } = useShopStatus()
+  const kbHref = useKbHref()
+  const clubKitHref = kbHref && kbHref.startsWith("/") ? "/kunskapsbank/foreningsklader" : TEAM_SHOP
 
   return (
     <>
@@ -64,6 +71,24 @@ export default function ShopPage() {
               </div>
             )}
           </div>
+        </section>
+
+        {/* Not the place for team kit: that is the club shop at Intersport */}
+        <section className="mx-auto max-w-3xl px-5 pt-12">
+          <Link
+            href={clubKitHref}
+            {...(clubKitHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className="group flex items-center gap-4 border border-emerald-200 bg-emerald-50/60 p-5 transition hover:border-emerald-400"
+          >
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center bg-emerald-600 text-white">
+              <Shirt className="h-5 w-5" aria-hidden />
+            </span>
+            <span className="flex-1">
+              <span className="block text-base font-bold text-slate-900">Ska du beställa kläder till laget?</span>
+              <span className="mt-0.5 block text-sm text-slate-600">Föreningskläder för spelare och ledare finns i föreningsshopen hos Intersport. Här finns supporterprodukter.</span>
+            </span>
+            <ArrowRight className="h-5 w-5 shrink-0 text-emerald-700 transition group-hover:translate-x-0.5" aria-hidden />
+          </Link>
         </section>
 
         {/* Features */}

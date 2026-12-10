@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "@/hooks/use-toast"
 import { Toaster } from "@/components/ui/toaster"
+import { BildbankPickerButton } from "@/components/bildbank-picker"
 import { Save, Monitor, Tablet, Smartphone, Loader2, RefreshCw, ChevronDown, ChevronRight, LogOut } from "lucide-react"
 
 const HOME_PAGE = { name: "home", displayName: "Hem", path: "/" }
@@ -200,24 +201,28 @@ export default function EditorPage() {
     }
   }
 
-  const updateContentField = (fieldPath: string, value: string) => {
-    const keys = fieldPath.split(".")
-    const pageKey = keys[0]
-    const fieldKeys = keys.slice(1)
-
+  // Several fields in one update (the image picker sets the URL and its alt text together).
+  const updateContentFields = (updates: [string, string][]) => {
     const newContent = JSON.parse(JSON.stringify(content))
+    for (const [fieldPath, value] of updates) {
+      const keys = fieldPath.split(".")
+      const pageKey = keys[0]
+      const fieldKeys = keys.slice(1)
 
-    if (!newContent[pageKey]) newContent[pageKey] = {}
-    let current = newContent[pageKey]
+      if (!newContent[pageKey]) newContent[pageKey] = {}
+      let current = newContent[pageKey]
 
-    for (let i = 0; i < fieldKeys.length - 1; i++) {
-      if (!current[fieldKeys[i]]) current[fieldKeys[i]] = {}
-      current = current[fieldKeys[i]]
+      for (let i = 0; i < fieldKeys.length - 1; i++) {
+        if (!current[fieldKeys[i]]) current[fieldKeys[i]] = {}
+        current = current[fieldKeys[i]]
+      }
+
+      current[fieldKeys[fieldKeys.length - 1]] = value
     }
-
-    current[fieldKeys[fieldKeys.length - 1]] = value
     setContent(newContent)
   }
+
+  const updateContentField = (fieldPath: string, value: string) => updateContentFields([[fieldPath, value]])
 
   const getFieldValue = (fieldPath: string): string => {
     const keys = fieldPath.split(".")
@@ -369,14 +374,33 @@ export default function EditorPage() {
                               className="w-full text-black bg-white border border-gray-300"
                               rows={3}
                             />
+                          ) : field.key.includes("Url") || field.key.includes("Src") ? (
+                            <div className="flex flex-col items-start gap-2">
+                              <Input
+                                value={value}
+                                onChange={(e) => updateContentField(fieldPath, e.target.value)}
+                                className="w-full text-black bg-white border border-gray-300"
+                                placeholder="Enter image URL"
+                              />
+                              <BildbankPickerButton
+                                onPick={(pick) => {
+                                  // The alt field next to this one (imageSrc -> imageAlt), if the section has it.
+                                  const altKey = field.key.replace(/(Url|Src)$/, "Alt")
+                                  const altField = section.fields.find((f) => f.key === altKey)
+                                  const altPath = fieldPath.replace(/[^.]+$/, altKey)
+                                  updateContentFields(altField && pick.alt ? [[fieldPath, pick.url], [altPath, pick.alt]] : [[fieldPath, pick.url]])
+                                  toast({
+                                    title: "Bild vald ur bildbanken",
+                                    description: pick.credit ? `${pick.credit} ska anges där bilden visas.` : "Fotografen behöver inte anges.",
+                                  })
+                                }}
+                              />
+                            </div>
                           ) : (
                             <Input
                               value={value}
                               onChange={(e) => updateContentField(fieldPath, e.target.value)}
                               className="w-full text-black bg-white border border-gray-300"
-                              placeholder={
-                                field.key.includes("Url") || field.key.includes("Src") ? "Enter image URL" : ""
-                              }
                             />
                           )}
                           {(field.key.includes("Url") || field.key.includes("Src")) && value && (

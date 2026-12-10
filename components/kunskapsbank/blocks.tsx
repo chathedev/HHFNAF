@@ -1,21 +1,16 @@
-import { ArrowUpRight, CheckCircle2, FileText } from "lucide-react"
-import { AgePicker } from "@/components/kunskapsbank/age-picker"
-import { resolveLink, type KbBlock, type KbDoc, type KbLink } from "@/lib/kunskapsbank-data"
+import { CheckCircle2 } from "lucide-react"
+import { AgePicker, KbLinkItem } from "@/components/kunskapsbank/age-picker"
+import { resolveLink, type KbBlock, type KbDoc, type KbLink, type KbLinkCtx } from "@/lib/kunskapsbank-data"
 
-export function KbLinks({ links, docs }: { links?: KbLink[]; docs: KbDoc[] }) {
-  if (!links || !links.length) return null
+// Links in a block. Club documents that are not approved for this audience are left out.
+export function KbLinks({ links, docs, ctx }: { links?: KbLink[]; docs: KbDoc[]; ctx?: KbLinkCtx }) {
+  const shown = (links || []).map((l) => ({ label: l.label, ...resolveLink(l.href, docs, ctx) })).filter((l) => !l.hidden)
+  if (!shown.length) return null
   return (
     <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-      {links.map((l) => {
-        const r = resolveLink(l.href, docs)
-        return (
-          <a key={l.href + l.label} href={r.href} {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:underline">
-            {r.external ? null : <FileText className="h-3.5 w-3.5" aria-hidden />}
-            {l.label}
-            {r.external && <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />}
-          </a>
-        )
-      })}
+      {shown.map((l) => (
+        <KbLinkItem key={l.href + l.label} l={l} />
+      ))}
     </div>
   )
 }
@@ -31,13 +26,13 @@ export function SectionHead({ eyebrow, title, lead }: { eyebrow?: string; title?
 }
 
 // Renders the handbook blocks (content/kunskapsbank/handbook.json) in the site's style.
-export function KbBlocks({ blocks, docs }: { blocks: KbBlock[]; docs: KbDoc[] }) {
+export function KbBlocks({ blocks, docs, ctx }: { blocks: KbBlock[]; docs: KbDoc[]; ctx?: KbLinkCtx }) {
   return (
     <>
       {blocks.map((b, i) => {
         if (b.type === "ages" && b.ages && b.ages.length) {
-          const ages = b.ages.map((a) => ({ ...a, resolved: (a.links || []).map((l) => ({ label: l.label, ...resolveLink(l.href, docs) })) }))
-          const links = (b.links || []).map((l) => ({ label: l.label, ...resolveLink(l.href, docs) }))
+          const ages = b.ages.map((a) => ({ ...a, resolved: (a.links || []).map((l) => ({ label: l.label, ...resolveLink(l.href, docs, ctx) })) }))
+          const links = (b.links || []).map((l) => ({ label: l.label, ...resolveLink(l.href, docs, ctx) }))
           return (
             <section key={i} className="border-t border-gray-100 py-12 md:py-16">
               <SectionHead eyebrow={b.eyebrow} title={b.title} lead={b.sub} />
@@ -71,7 +66,7 @@ export function KbBlocks({ blocks, docs }: { blocks: KbBlock[]; docs: KbDoc[] })
                       </p>
                     ))}
                     <div className="mt-auto">
-                      <KbLinks links={t.links} docs={docs} />
+                      <KbLinks links={t.links} docs={docs} ctx={ctx} />
                     </div>
                   </article>
                 ))}
@@ -95,7 +90,7 @@ export function KbBlocks({ blocks, docs }: { blocks: KbBlock[]; docs: KbDoc[] })
                 ))}
               </ul>
             )}
-            <KbLinks links={b.links} docs={docs} />
+            <KbLinks links={b.links} docs={docs} ctx={ctx} />
           </section>
         )
       })}

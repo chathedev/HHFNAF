@@ -191,7 +191,7 @@
     "links": [
      {
       "label": "Livscykel HHF",
-      "href": "https://docs.google.com/spreadsheets/d/1XUcX-LHWRG-nO0Jm6nqFAaGVJwd05OQMGqc0b32BIbI/edit"
+      "href": "doc:livscykeln"
      }
     ]
    },
@@ -212,7 +212,7 @@
       "links": [
        {
         "label": "Tränarinformation HHF",
-        "href": "https://docs.google.com/document/d/1BbkPrb4q6fz8G12kLdqEXqEqPE2L21eJ/edit"
+        "href": "doc:tranarinformation"
        },
        {
         "label": "Laget.se",
@@ -234,11 +234,11 @@
       "links": [
        {
         "label": "Code of Conduct för ledare",
-        "href": "https://docs.google.com/document/d/1GT8fP2y_QvLDv3zDtQmJckoKSyQn0ApY/edit"
+        "href": "doc:code-of-conduct"
        },
        {
         "label": "Styrelsemöte 28 september",
-        "href": "https://docs.google.com/document/d/1Uz2HesbY64Q3oh3iNhWu55WQkKcBoY6dS5in9FqRXO4/edit"
+        "href": "doc:styrelsemoten"
        }
       ]
      },
@@ -255,7 +255,7 @@
       "links": [
        {
         "label": "Roller inom laget",
-        "href": "https://docs.google.com/document/d/1RLoCk7az-R99d5fKmKL_SVHnri0_x-iJ/edit"
+        "href": "doc:roller-inom-laget"
        }
       ]
      },
@@ -272,11 +272,11 @@
       "links": [
        {
         "label": "Tränarinformation HHF",
-        "href": "https://docs.google.com/document/d/1BbkPrb4q6fz8G12kLdqEXqEqPE2L21eJ/edit"
+        "href": "doc:tranarinformation"
        },
        {
         "label": "Styrelsemöte 28 september",
-        "href": "https://docs.google.com/document/d/1Uz2HesbY64Q3oh3iNhWu55WQkKcBoY6dS5in9FqRXO4/edit"
+        "href": "doc:styrelsemoten"
        }
       ]
      },
@@ -293,11 +293,11 @@
       "links": [
        {
         "label": "Livscykel HHF",
-        "href": "https://docs.google.com/spreadsheets/d/1XUcX-LHWRG-nO0Jm6nqFAaGVJwd05OQMGqc0b32BIbI/edit"
+        "href": "doc:livscykeln"
        },
        {
         "label": "Sportkommitténs årshjul 2027",
-        "href": "https://docs.google.com/spreadsheets/d/1w40yukM2OpeUkkirsOG-jhUfg7KftQdG/edit"
+        "href": "doc:arshjul"
        }
       ]
      },
@@ -314,11 +314,11 @@
       "links": [
        {
         "label": "Resepolicy",
-        "href": "https://docs.google.com/document/d/1FgbAxwT_JDQPAxecCAyrIcojfuWO_efQ/edit"
+        "href": "doc:resepolicy"
        },
        {
         "label": "Styrelsemöte 28 september",
-        "href": "https://docs.google.com/document/d/1Uz2HesbY64Q3oh3iNhWu55WQkKcBoY6dS5in9FqRXO4/edit"
+        "href": "doc:styrelsemoten"
        }
       ]
      }
@@ -450,7 +450,7 @@
     "links": [
      {
       "label": "Livscykel HHF",
-      "href": "https://docs.google.com/spreadsheets/d/1XUcX-LHWRG-nO0Jm6nqFAaGVJwd05OQMGqc0b32BIbI/edit"
+      "href": "doc:livscykeln"
      }
     ]
    },
@@ -487,11 +487,11 @@
       "links": [
        {
         "label": "Tränarinformation HHF",
-        "href": "https://docs.google.com/document/d/1BbkPrb4q6fz8G12kLdqEXqEqPE2L21eJ/edit"
+        "href": "doc:tranarinformation"
        },
        {
         "label": "Livscykel HHF",
-        "href": "https://docs.google.com/spreadsheets/d/1XUcX-LHWRG-nO0Jm6nqFAaGVJwd05OQMGqc0b32BIbI/edit"
+        "href": "doc:livscykeln"
        }
       ]
      },
@@ -508,7 +508,7 @@
       "links": [
        {
         "label": "Livscykel HHF",
-        "href": "https://docs.google.com/spreadsheets/d/1XUcX-LHWRG-nO0Jm6nqFAaGVJwd05OQMGqc0b32BIbI/edit"
+        "href": "doc:livscykeln"
        }
       ]
      },
@@ -525,7 +525,7 @@
       "links": [
        {
         "label": "Code of Conduct för ledare",
-        "href": "https://docs.google.com/document/d/1GT8fP2y_QvLDv3zDtQmJckoKSyQn0ApY/edit"
+        "href": "doc:code-of-conduct"
        }
       ]
      }
@@ -657,7 +657,7 @@
     "links": [
      {
       "label": "Livscykel HHF",
-      "href": "https://docs.google.com/spreadsheets/d/1XUcX-LHWRG-nO0Jm6nqFAaGVJwd05OQMGqc0b32BIbI/edit"
+      "href": "doc:livscykeln"
      }
     ]
    },
@@ -677,7 +677,7 @@
       "links": [
        {
         "label": "Tränarinformation HHF",
-        "href": "https://docs.google.com/document/d/1BbkPrb4q6fz8G12kLdqEXqEqPE2L21eJ/edit"
+        "href": "doc:tranarinformation"
        },
        {
         "label": "Laget.se",
@@ -698,7 +698,7 @@
       "links": [
        {
         "label": "Roller inom laget",
-        "href": "https://docs.google.com/document/d/1RLoCk7az-R99d5fKmKL_SVHnri0_x-iJ/edit"
+        "href": "doc:roller-inom-laget"
        }
       ]
      },
@@ -715,11 +715,11 @@
       "links": [
        {
         "label": "Livscykel HHF",
-        "href": "https://docs.google.com/spreadsheets/d/1XUcX-LHWRG-nO0Jm6nqFAaGVJwd05OQMGqc0b32BIbI/edit"
+        "href": "doc:livscykeln"
        },
        {
         "label": "Styrelsemöte 28 september",
-        "href": "https://docs.google.com/document/d/1Uz2HesbY64Q3oh3iNhWu55WQkKcBoY6dS5in9FqRXO4/edit"
+        "href": "doc:styrelsemoten"
        }
       ]
      },
@@ -736,11 +736,11 @@
       "links": [
        {
         "label": "Roller inom laget",
-        "href": "https://docs.google.com/document/d/1RLoCk7az-R99d5fKmKL_SVHnri0_x-iJ/edit"
+        "href": "doc:roller-inom-laget"
        },
        {
         "label": "Resepolicy",
-        "href": "https://docs.google.com/document/d/1FgbAxwT_JDQPAxecCAyrIcojfuWO_efQ/edit"
+        "href": "doc:resepolicy"
        }
       ]
      },
@@ -757,7 +757,7 @@
       "links": [
        {
         "label": "Code of Conduct för ledare",
-        "href": "https://docs.google.com/document/d/1GT8fP2y_QvLDv3zDtQmJckoKSyQn0ApY/edit"
+        "href": "doc:code-of-conduct"
        }
       ]
      },
@@ -774,7 +774,7 @@
       "links": [
        {
         "label": "Roller inom laget",
-        "href": "https://docs.google.com/document/d/1RLoCk7az-R99d5fKmKL_SVHnri0_x-iJ/edit"
+        "href": "doc:roller-inom-laget"
        }
       ]
      }
