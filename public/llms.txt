@@ -1,0 +1,10 @@
+# Härnösands HF
+
+> Härnösands HF | Officiell hemsida för handboll i Härnösand. Matcher, lag, ungdomsverksamhet och kontakt.
+
+## Huvudsidor
+
+- [Om oss – Officiell hemsida för handboll i Härnösand](https://www.harnosandshf.se/om-oss): Härnösands HF: handboll för alla åldrar i Härnösand. Läs om föreningen, vår historia, styrelsen, värdegrunden, trygghetsarbetet och våra policys.
+- [HHF Scout – motståndaranalys – Officiell hemsida för handboll i Härnösand](https://www.harnosandshf.se/scout): Inför matchen: motståndarens resultat, målskyttar och form, och hur stor chans vi har. För alla Härnösands HF:s lag, byggt på Profixio.
+
+<!-- genererad från sajtens sidor: ändra sidornas titlar och beskrivningar, inte den här filen -->
