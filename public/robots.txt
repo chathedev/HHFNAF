@@ -2,7 +2,28 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://www.harnosandshf.se/sitemap.xml
 
 # Crawl-delay for respectful crawling
 Crawl-delay: 1
+
+# >>> SEO-policy: massinsamlare stängs ute (raderna hanteras automatiskt)
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: DataForSeoBot
+User-agent: BLEXBot
+User-agent: PetalBot
+User-agent: Bytespider
+User-agent: serpstatbot
+User-agent: MegaIndex
+User-agent: Diffbot
+User-agent: ImagesiftBot
+User-agent: Timpibot
+User-agent: magpie-crawler
+User-agent: omgili
+User-agent: Scrapy
+Disallow: /
+# <<< SEO-policy
+
+Sitemap: https://www.harnosandshf.se/sitemap.xml
