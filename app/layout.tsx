@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL("https://www.harnosandshf.se"),
     title: {
       default: "Härnösands HF | Officiell hemsida för handboll i Härnösand",
-      template: "%s | Härnösands HF | Officiell hemsida för handboll i Härnösand",
+      template: "%s | Härnösands HF handboll",
     },
     description:
       "Härnösands HF | Officiell hemsida för handboll i Härnösand. Matcher, lag, ungdomsverksamhet och kontakt.",
