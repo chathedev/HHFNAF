@@ -30,7 +30,7 @@
       { "group": "U10", "amount": "250 kr" },
       { "group": "U12", "amount": "800 kr" },
       { "group": "U14", "amount": "1 800 kr" },
-      { "group": "U16, klisterverksamheten", "amount": "1 800 kr" }
+      { "group": "U16 och äldre", "amount": "1 800 kr" }
     ],
     "teamPays": "Lagbidraget ska bekosta resor, anmälningsavgifter och domare.",
     "clubPays": "Föreningen bekostar hallhyra, tränare, bollar, medicinväska, försäkringar, kansli och utbildning."

@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
 import Link from "@/components/quiet-link"
 import { FileText } from "lucide-react"
-import { headers } from "next/headers"
-import { ROLES, docAudiences, getDocs, isPreviewHost } from "@/lib/kunskapsbank-data"
+import { getDocs } from "@/lib/kunskapsbank-data"
 
 export const dynamic = "force-dynamic"
 export const metadata: Metadata = { title: "Dokument" }
@@ -11,17 +10,7 @@ const fmt = (iso?: string | null, withTime = false) =>
   iso ? new Date(iso).toLocaleString("sv-SE", { timeZone: "Europe/Stockholm", day: "numeric", month: "short", year: "numeric", ...(withTime ? { hour: "2-digit", minute: "2-digit" } : {}) }) : ""
 
 export default async function DokumentPage() {
-  const [{ files: all, syncedAt }, h] = await Promise.all([getDocs(), headers()])
-  // Only approved documents are listed. The preview also lists the rest, marked "Ej godkänd",
-  // so the working group can see what is waiting.
-  const preview = isPreviewHost(h.get("host"))
-  const files = all.filter((f) => preview || docAudiences(f) !== null)
-  const scopeLabel = (f: (typeof all)[number]) => {
-    const a = docAudiences(f)
-    if (a === null) return "Ej godkänd"
-    if (a === "alla") return null
-    return `För ${a.map((k) => ROLES[k].short.toLowerCase()).join(" och ")}`
-  }
+  const { files, syncedAt } = await getDocs()
   const groups = Array.from(new Set(files.map((f) => f.folder || "Allmänt")))
   return (
     <div className="container px-4 md:px-6">
@@ -47,11 +36,6 @@ export default async function DokumentPage() {
                         <span className="min-w-0 flex-1">
                           <span className="block truncate font-semibold text-gray-900 group-hover:text-emerald-700">{f.name}</span>
                           {f.modified && <span className="block text-sm text-gray-500">Ändrad {fmt(f.modified)}</span>}
-                          {scopeLabel(f) && (
-                            <span className={`mt-1 inline-block rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${docAudiences(f) === null ? "bg-amber-100 text-amber-800" : "bg-emerald-50 text-emerald-700"}`}>
-                              {scopeLabel(f)}
-                            </span>
-                          )}
                         </span>
                         <span className="shrink-0 text-xs font-semibold uppercase tracking-wider text-gray-400">{f.kind.label}</span>
                       </Link>

@@ -1,8 +1,6 @@
 import Link from "@/components/quiet-link"
-import { ArrowRight, Coffee, FileText, MessageCircle, Shirt, Wallet, Wrench } from "lucide-react"
-import { headers } from "next/headers"
-import { ekonomiVisible, getDocs, getFees, ROLES } from "@/lib/kunskapsbank-data"
-import { guidesVisible } from "@/lib/kunskapsbank-guides"
+import { ArrowRight, FileText, MessageCircle, Wallet } from "lucide-react"
+import { getDocs, getFees, ROLES } from "@/lib/kunskapsbank-data"
 
 export const dynamic = "force-dynamic"
 
@@ -13,9 +11,7 @@ const ROLE_IMAGES: Record<string, string> = {
 }
 
 export default async function KunskapsbankStart() {
-  const [fees, docs, h] = await Promise.all([getFees(), getDocs(), headers()])
-  const showEkonomi = await ekonomiVisible(h.get("host"))
-  const guides = await guidesVisible(h.get("host"))
+  const [fees, docs] = await Promise.all([getFees(), getDocs()])
   return (
     <div className="container px-4 md:px-6">
       <div className="mx-auto max-w-5xl">
@@ -49,19 +45,12 @@ export default async function KunskapsbankStart() {
         </div>
 
         {/* Quick ways in */}
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {showEkonomi && <Link href="/kunskapsbank/ekonomi" className="group flex items-start gap-4 rounded-2xl border border-emerald-100 bg-gradient-to-br from-white via-white to-emerald-50 p-5 shadow-sm transition hover:border-emerald-300">
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <Link href="/kunskapsbank/avgifter" className="group flex items-start gap-4 rounded-2xl border border-emerald-100 bg-gradient-to-br from-white via-white to-emerald-50 p-5 shadow-sm transition hover:border-emerald-300">
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"><Wallet className="h-5 w-5" aria-hidden /></span>
             <span>
-              <span className="block font-bold text-gray-900">Ekonomi {fees.season}</span>
-              <span className="mt-1 block text-sm text-gray-600">Avgifter, lagbidrag och vem som betalar vad.</span>
-            </span>
-          </Link>}
-          <Link href="/kunskapsbank/foreningsklader" className="group flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-emerald-300">
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"><Shirt className="h-5 w-5" aria-hidden /></span>
-            <span>
-              <span className="block font-bold text-gray-900">Föreningskläder</span>
-              <span className="mt-1 block text-sm text-gray-600">Beställ lagets kläder hos Intersport.</span>
+              <span className="block font-bold text-gray-900">Avgifter {fees.season}</span>
+              <span className="mt-1 block text-sm text-gray-600">Träningsavgift per födelseår, medlemsavgift och lagbidrag.</span>
             </span>
           </Link>
           <Link href="/kunskapsbank/dokument" className="group flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-emerald-300">
@@ -79,25 +68,6 @@ export default async function KunskapsbankStart() {
             </span>
           </div>
         </div>
-
-        {guides.cafe && (
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <Link href="/kunskapsbank/arbetsuppdrag/cafe" className="group flex min-h-[44px] items-start gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-emerald-300">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"><Coffee className="h-5 w-5" aria-hidden /></span>
-              <span>
-                <span className="block font-bold text-gray-900">Cafépass</span>
-                <span className="mt-1 block text-sm text-gray-600">Checklista för före, under och efter passet.</span>
-              </span>
-            </Link>
-            <Link href="/kunskapsbank/arbetsuppdrag" className="group flex min-h-[44px] items-start gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-emerald-300">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"><Wrench className="h-5 w-5" aria-hidden /></span>
-              <span>
-                <span className="block font-bold text-gray-900">Arbetsuppdrag</span>
-                <span className="mt-1 block text-sm text-gray-600">Café och andra insatser för föreningen.</span>
-              </span>
-            </Link>
-          </div>
-        )}
 
         {/* Short facts */}
         <section className="mt-14 border-t border-gray-100 pt-12">

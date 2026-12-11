@@ -9,9 +9,6 @@ import { useEffect, useMemo, useState } from "react"
 import { Header } from "@/components/header"
 import Footer from "@/components/footer"
 import { Card } from "@/components/ui/card"
-import { TeamEconomyCard } from "@/components/kunskapsbank/ekonomi"
-import { TeamCafeCard } from "@/components/kunskapsbank/guides"
-import type { KbResolvedDoc, TeamEconomy } from "@/lib/kunskapsbank-data"
 import { normalizeMatchKey } from "@/lib/matches"
 import { useMatchData, type NormalizedMatch } from "@/lib/use-match-data"
 import { MatchCard } from "@/components/matcher/match-card"
@@ -56,13 +53,9 @@ const buildScheduleLine = (match: NormalizedMatch) =>
 export default function TeamPageClient({
   team,
   scoutLinks = [],
-  groupInfo = null,
-  cafeInfo = null,
 }: {
   team: ClubTeamMetadata
   scoutLinks?: { slug: string; label: string }[]
-  groupInfo?: { economy: TeamEconomy; docs: KbResolvedDoc[]; external: { title: string; href: string }[]; preview: boolean } | null
-  cafeInfo?: { preview: boolean } | null
 }) {
   const teamDisplayName = team.displayName
 
@@ -229,19 +222,6 @@ export default function TeamPageClient({
                 </Link>
               </Card>
             </div>
-
-            {/* The team's own fees, grant and terms first (Jonas 2026-12-09) */}
-            {groupInfo ? (
-              <div className="text-left">
-                <TeamEconomyCard economy={groupInfo.economy} teamName={teamDisplayName} docs={groupInfo.docs} external={groupInfo.external} preview={groupInfo.preview} />
-              </div>
-            ) : null}
-
-            {cafeInfo ? (
-              <div className="text-left">
-                <TeamCafeCard teamName={teamDisplayName} preview={cafeInfo.preview} />
-              </div>
-            ) : null}
 
             {(team.trainingPattern?.length || team.leaders?.length) ? (
               <div className="grid gap-4 md:grid-cols-2">

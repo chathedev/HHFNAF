@@ -1,4 +1,3 @@
-import { headers } from "next/headers"
 import { notFound } from "next/navigation"
 
 import { getClubTeams } from "@/lib/club-teams"
@@ -6,9 +5,6 @@ import { matchLabelFitsTeam } from "@/lib/team-display"
 import { scoutFetch, type OverviewPayload } from "@/lib/scout"
 import { TeamPageClientSealed } from "./team-page-client"
 import { Seal } from "@/lib/seal-server"
-import { kbAllowedOnHost } from "@/lib/kunskapsbank"
-import { cafePublishable, getCafe, teamCafe } from "@/lib/kunskapsbank-guides"
-import { ekonomiPublishable, getDocs, getEkonomi, getFeesLive, isPreviewHost, KB_EXTERNAL, resolveDoc, teamEconomy } from "@/lib/kunskapsbank-data"
 
 // Follows laget.se like /lag: new or renamed teams get a page without a release. Ids from
 // earlier seasons are 308-redirected in proxy.ts before rendering starts.
@@ -36,42 +32,5 @@ export default async function TeamPage({ params }: TeamPageProps) {
   } catch {
     scoutLinks = []
   }
-  // "Det här gäller U14" (Jonas 2026-12-09): the team's own fees, grant and terms first, from the
-  // same source as /kunskapsbank/ekonomi. Shown where the knowledge base may be opened (the
-  // preview now, everywhere once it is public); club documents only when approved.
-  let groupInfo = null
-  const host = (await headers()).get("host")
-  if (kbAllowedOnHost(host)) {
-    try {
-      const [ekonomi, docsIndex] = await Promise.all([getEkonomi(), getDocs()])
-      const fees = await getFeesLive(docsIndex.files)
-      const preview = isPreviewHost(host)
-      const economy = teamEconomy(team, fees, ekonomi)
-      // A draft economy text is shown in the preview only, never on the public site.
-      const publishable = ekonomiPublishable(ekonomi)
-      groupInfo = !economy || (!preview && !publishable) ? null : {
-        economy,
-        docs: ["livscykeln", "styrelsemoten", "resepolicy"]
-          .map((key) => resolveDoc(key, "alla", docsIndex.files, preview))
-          .filter((d): d is NonNullable<typeof d> => Boolean(d)),
-        external: KB_EXTERNAL,
-        preview,
-      }
-    } catch {
-      groupInfo = null
-    }
-  }
-  // Café duty per age group (Livscykel HHF, row Cafeansvar): a card linking the checklist, no shifts
-  // assigned. Separate from the economy card, with the same preview-or-publishable rule.
-  let cafeInfo: { preview: boolean } | null = null
-  if (kbAllowedOnHost(host)) {
-    try {
-      const preview = isPreviewHost(host)
-      const fees = await getFeesLive()
-      if ((preview || cafePublishable(await getCafe())) && teamCafe(team, fees.season)) cafeInfo = { preview }
-    } catch {
-      cafeInfo = null
-    }
-  }
-  return <Seal as={TeamPageClientSealed} team={team} scoutLinks={scoutLinks} groupInfo={groupInfo} cafeInfo={cafeInfo} />
+  return <Seal as={TeamPageClientSealed} team={team} scoutLinks={scoutLinks} />
 }

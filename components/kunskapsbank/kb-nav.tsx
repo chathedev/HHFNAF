@@ -8,23 +8,19 @@ const ITEMS = [
   { href: "/kunskapsbank/foraldrar", label: "Föräldrar" },
   { href: "/kunskapsbank/spelare", label: "Spelare" },
   { href: "/kunskapsbank/ledare", label: "Ledare" },
-  { href: "/kunskapsbank/ekonomi", label: "Ekonomi" },
   { href: "/kunskapsbank/avgifter", label: "Avgifter" },
-  { href: "/kunskapsbank/arbetsuppdrag", label: "Arbetsuppdrag" },
-  { href: "/kunskapsbank/foreningsklader", label: "Föreningskläder" },
   { href: "/kunskapsbank/dokument", label: "Dokument" },
-  { href: "/kunskapsbank/bildbank", label: "Bildbank" },
 ]
 
 // Section tabs under the site header, the same pattern as the Om oss page.
-export function KbNav({ hide = [] }: { hide?: string[] }) {
+export function KbNav() {
   const pathname = useSitePath()
   const active = (href: string) => (href === "/kunskapsbank" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`))
   return (
     <nav aria-label="Kunskapsbank" className="sticky top-20 z-30 border-y border-gray-100 bg-white/95 backdrop-blur">
       <div className="container px-4 md:px-6">
         <ul className="mx-auto flex max-w-5xl gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {ITEMS.filter((item) => !hide.includes(item.href)).map((item) => (
+          {ITEMS.map((item) => (
             <li key={item.href} className="shrink-0">
               <Link
                 href={item.href}

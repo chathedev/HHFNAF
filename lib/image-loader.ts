@@ -26,9 +26,6 @@ export default function imageLoader({ src, width }: { src: string; width: number
   // Next 16 only allows quality 75 unless configured, so every image is served at 75 anyway.
   const fallback = `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=75`
   if (src.startsWith("data:") || src.startsWith("blob:")) return src
-  // Bildbank images (lib/bildbank.ts) skip the optimizer: it would cache them for hours, and a
-  // withdrawn approval must take the image off the site within about a minute.
-  if (src.startsWith("/bildbank/")) return `${src.split("?")[0]}?w=${width}`
   if (src.startsWith("/") && !src.startsWith("//")) {
     const path = src.slice(1)
     // A local folder named like a host code would be ambiguous: keep the long form there.

@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
-import { getFeesLive } from "@/lib/kunskapsbank-data"
+import { getFees } from "@/lib/kunskapsbank-data"
 
 export const dynamic = "force-dynamic"
 export const metadata: Metadata = { title: "Avgifter" }
 
 export default async function AvgifterPage() {
-  const fees = await getFeesLive()
+  const fees = await getFees()
   const cards: [string, string, string?][] = [
     ["Medlemsavgift", fees.membership, fees.membershipWho],
     ["Laglicens", fees.license],
@@ -75,18 +75,8 @@ export default async function AvgifterPage() {
 
         <p className="mt-10 text-sm text-gray-500">
           Källa:{" "}
-          {fees.fromDrive ? (
-            <a href={fees.fromDrive.href} className="font-semibold text-emerald-700 hover:underline">
-              {fees.fromDrive.name}
-            </a>
-          ) : (
-            <a href={fees.source.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-emerald-700 hover:underline">
-              {fees.source.label}
-            </a>
-          )}
-          . Hur pengarna används:{" "}
-          <a href="/kunskapsbank/ekonomi" className="font-semibold text-emerald-700 hover:underline">
-            Så fungerar ekonomin
+          <a href={fees.source.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-emerald-700 hover:underline">
+            {fees.source.label}
           </a>
           . Frågor om avgifter: prata med lagets kassör eller mejla{" "}
           <a href="mailto:ekonomi@harnosandshf.se" className="font-semibold text-emerald-700 hover:underline">
