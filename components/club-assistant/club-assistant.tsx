@@ -11,6 +11,7 @@ import styles from "./club-assistant.module.css"
 type ChatMessage = { id: string; role: "user" | "assistant"; content: string; error?: boolean; notice?: string }
 
 const STORAGE_KEY = "hhf-assistant:v1"
+const CHAT_ID_KEY = "hhf-assistant:chat"
 // Set when the visitor closes the hello with its ✕; it then stays away for the visit.
 const HELLO_DISMISSED_KEY = "hhf-assistant:hello-dismissed"
 const TEASER_EXAMPLES = [
@@ -141,6 +142,21 @@ export function ClubAssistant() {
   const hoverTimerRef = useRef<number | null>(null)
   const helloShownRef = useRef(false)
   const stickToBottomRef = useRef(true)
+  // One id per chat (new after "börja om"), so the question log keeps long chats together.
+  const chatIdRef = useRef("")
+  const chatId = () => {
+    if (chatIdRef.current) return chatIdRef.current
+    try {
+      chatIdRef.current = window.sessionStorage.getItem(CHAT_ID_KEY) || ""
+    } catch {}
+    if (!chatIdRef.current) {
+      chatIdRef.current = `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`
+      try {
+        window.sessionStorage.setItem(CHAT_ID_KEY, chatIdRef.current)
+      } catch {}
+    }
+    return chatIdRef.current
+  }
   const sendingRef = useRef(false)
   const restoredRef = useRef(false)
   const templateRef = useRef<Template | null>(null)
@@ -459,7 +475,13 @@ export function ClubAssistant() {
         const response = await apiFetch("/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: history }),
+          // The page path only (no query), for the Chattanalys page in HHF Management.
+          body: JSON.stringify({
+            messages: history,
+            page: window.location.pathname,
+            chatId: chatId(),
+            turn: messages.filter((m) => m.role === "user" && !m.error).length + 1,
+          }),
           signal: controller.signal,
         })
         if (!response.ok || !response.body) {
@@ -543,11 +565,13 @@ export function ClubAssistant() {
     setRevealed(0)
     setTypingId(null)
     setMessages([])
+    chatIdRef.current = ""
     setInput("")
     setTemplate(null)
     setSlot("")
     try {
       window.sessionStorage.removeItem(STORAGE_KEY)
+      window.sessionStorage.removeItem(CHAT_ID_KEY)
     } catch {
       // ignore
     }
