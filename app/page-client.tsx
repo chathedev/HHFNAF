@@ -213,6 +213,7 @@ export function HomePageClient({ initialData, kampen }: { initialData?: Enhanced
   // Live score/status pulled from the match detail endpoint while a popup is open.
   // The home list reads the same map, so the row and the popup can never disagree.
   const [liveOverrideById, setLiveOverrideById] = useState<Record<string, Partial<NormalizedMatch>>>({})
+  const liveOverrideAtRef = useRef<Record<string, number>>({})
   // Mirrors of state that async callbacks need to read without becoming new functions
   // on every update - an unstable callback identity restarts the live refresh interval.
   const timelineByMatchIdRef = useRef<Record<string, MatchFeedEvent[]>>({})
@@ -311,6 +312,11 @@ export function HomePageClient({ initialData, kampen }: { initialData?: Enhanced
     (match: NormalizedMatch): NormalizedMatch => {
       const override = liveOverrideById[match.id]
       if (!override) return match
+      // Only while the popup keeps it fresh (it polls every 3 s while open). A closed popup's
+      // last answer must not outrank the list forever (2026-12-13: one stale "finished" from
+      // the detail endpoint held a live row as finished for the rest of the visit).
+      const at = liveOverrideAtRef.current[match.id] ?? 0
+      if (Date.now() - at > 30_000) return match
       const candidate = { ...match, ...override } as NormalizedMatch
       // The override is a snapshot from whenever the popup last polled. Once the list
       // has moved past it (the match finished, the score went up), the list wins.
@@ -400,6 +406,7 @@ export function HomePageClient({ initialData, kampen }: { initialData?: Enhanced
               (Object.keys(next) as Array<keyof NormalizedMatch>).every(
                 (key) => (current as Record<string, unknown>)[key as string] === (next as Record<string, unknown>)[key as string],
               )
+            liveOverrideAtRef.current[match.id] = Date.now()
             if (unchanged) return prev
             return { ...prev, [match.id]: { ...current, ...next } }
           })

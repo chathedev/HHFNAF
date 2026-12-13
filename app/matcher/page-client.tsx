@@ -526,8 +526,13 @@ export function MatcherPageClient({ initialData }: { initialData?: EnhancedMatch
     // also returns finished matches, but a different (and unpublished-polluted)
     // subset — mixing them made "Resultat" show a different list/order and count
     // on every load and re-render. Live/upcoming still come from the live source.
+    // Exception (2026-12-13): a match that JUST finished stays in the server's current list
+    // for up to an hour before it reaches the old list. Dropping it here made it vanish from every
+    // section of this page in between (no longer live, not yet a result). Keep it from the
+    // live source until the old list has its own copy.
+    const oldIds = new Set(oldMatches.map((match) => match.id))
     const liveSourceFiltered = liveUpcomingMatches.filter(
-      (match) => getMatchStatus(match) !== "finished",
+      (match) => getMatchStatus(match) !== "finished" || !oldIds.has(match.id),
     )
 
     // oldMatches first so its (always-published) copy wins any dedup tie.
@@ -629,7 +634,9 @@ export function MatcherPageClient({ initialData }: { initialData?: EnhancedMatch
     let live = 0
     let upcoming = 0
     let finished = 0
-    for (const m of [...oldMatches, ...liveUpcomingMatches.filter((x) => getMatchStatus(x) !== "finished")]) {
+    // Same source rule as matchesForFilter: just-finished matches count until /data/old has them.
+    const oldIds = new Set(oldMatches.map((x) => x.id))
+    for (const m of [...oldMatches, ...liveUpcomingMatches.filter((x) => getMatchStatus(x) !== "finished" || !oldIds.has(x.id))]) {
       if (seen.has(m.id)) continue
       seen.add(m.id)
       if (selectedTeamKeys) {

@@ -722,20 +722,24 @@ const normalizeMatch = (match: ApiMatch): NormalizedMatch | null => {
 
   // Start with backend status, but ALWAYS check timeline for halftime override
   let derivedStatus: NormalizedMatch["matchStatus"] | undefined = normalizeStatusValue(match.matchStatus)
+  // What the server said, before any client inference. Only an explicit server "finished" (or
+  // an explicit final-whistle event) may latch a match as finished (2026-12-13: guesses fed the
+  // latch and held live matches under "Nyss avslutade" until the next goal).
+  const serverStatus = derivedStatus
 
   // Only infer "finished" from a score when the backend has NOT explicitly said the
   // match is running. A live match publishes a score from the first whistle (0-0 parses
   // fine), so without this guard every ongoing match is marked finished the moment its
   // feed starts reporting, and it vanishes from the Live section.
   if (
-    derivedStatus !== "live" &&
-    derivedStatus !== "halftime" &&
+    !derivedStatus &&
     match.resultState === "available" &&
     parseFinalScore(match.result ?? undefined)
   ) {
     derivedStatus = "finished"
   }
 
+  let matchEndedByTimeline = false
   // ALWAYS analyze timeline for halftime detection (override backend status if needed)
   {
     const canUseTimelineSignals = match.timelineAvailable !== false
@@ -758,8 +762,7 @@ const normalizeMatch = (match: ApiMatch): NormalizedMatch | null => {
         text.includes("matchen är slut") ||
         text.includes("matchen slut") ||
         text.includes("match över") ||
-        text.includes("slutresultat") ||
-        text.includes("final") && !text.includes("första")
+        text.includes("slutresultat")
       )
     })
 
@@ -797,8 +800,13 @@ const normalizeMatch = (match: ApiMatch): NormalizedMatch | null => {
       )
     })
 
+    matchEndedByTimeline = canUseTimelineSignals && matchActuallyEnded
     // PRIORITY OVERRIDE: Timeline-based status always wins for halftime/finished detection
     if (canUseTimelineSignals && matchActuallyEnded) {
+      derivedStatus = "finished"
+    } else if (serverStatus === "finished") {
+      // The server called the final whistle: a timeline without its end event yet must not
+      // reopen it as halftime or live.
       derivedStatus = "finished"
     } else if (canUseTimelineSignals && isHalftimeBreak && !secondHalfStarted) {
       // OVERRIDE: Always show halftime when detected, regardless of backend status
@@ -827,7 +835,7 @@ const normalizeMatch = (match: ApiMatch): NormalizedMatch | null => {
       // Keep the highest final we have seen; a stale "finished" copy can carry an older score.
       if (seen && seenTotal !== null && (incomingTotal === null || incomingTotal < seenTotal)) {
         guardedResult = seen.result
-      } else {
+      } else if (seen || serverStatus === "finished" || matchEndedByTimeline) {
         finishedSeenAt.set(id, { at: seen?.at ?? Date.now(), result: match.result ?? seen?.result })
       }
     } else if (
@@ -1682,7 +1690,7 @@ const createMatchDataChannel = () => {
     // regress live matches to a poorer state once a minute.
     const previousLiveFeeds = new Map<string, MatchFeedEvent[]>()
     matchMap.forEach((match, id) => {
-      if (match.matchStatus === "live" && Array.isArray(match.matchFeed) && match.matchFeed.length > 0) {
+      if ((match.matchStatus === "live" || match.matchStatus === "halftime") && Array.isArray(match.matchFeed) && match.matchFeed.length > 0) {
         previousLiveFeeds.set(id, match.matchFeed)
       }
     })
@@ -1700,7 +1708,7 @@ const createMatchDataChannel = () => {
     // merge back dedupe fingerprints so the next delta's events don't re-append
     // as duplicates on top of the rebuilt state.
     normalizedCurrent.forEach((match) => {
-      if (match.matchStatus !== "live") return
+      if (match.matchStatus !== "live" && match.matchStatus !== "halftime") return
       const savedFeed = previousLiveFeeds.get(match.id)
       if (savedFeed && savedFeed.length > (Array.isArray(match.matchFeed) ? match.matchFeed.length : 0)) {
         match.matchFeed = savedFeed
@@ -2389,6 +2397,7 @@ export const useMatchData = (options?: {
   // A transient empty response (backend restart, a dropped WS frame, a hiccup on
   // the API) must never wipe a list we already have on screen. Keep the last known
   // good feed and just clear the loading/error flags instead.
+  const initialRefreshDoneRef = useRef(false)
   const hasRenderableContentRef = useRef(
     (options?.initialData?.matches?.length ?? 0) > 0 ||
       (options?.initialData?.recentResults?.length ?? 0) > 0 ||
@@ -2587,6 +2596,18 @@ export const useMatchData = (options?: {
         // initial window refresh can fail silently while preserving initial SSR payload
       })
       return
+    }
+    // The server render can be up to a minute old (ISR + fetch cache): a live match may paint
+    // as KOMMANDE, a finished one as LIVE. Fetch the current state right after hydration
+    // instead of waiting for the first poll tick (5-10 s).
+    if (!initialRefreshDoneRef.current) {
+      initialRefreshDoneRef.current = true
+      const timer = setTimeout(() => {
+        refresh(true).catch(() => {
+          // keep the server render; the regular poll retries
+        })
+      }, 400)
+      return () => clearTimeout(timer)
     }
   }, [enabled, useDirectFetching, hasPayload, refresh])
 
