@@ -142,19 +142,11 @@ export function ClubAssistant() {
   const hoverTimerRef = useRef<number | null>(null)
   const helloShownRef = useRef(false)
   const stickToBottomRef = useRef(true)
-  // One id per chat (new after "börja om"), so the question log keeps long chats together.
+  // One id per chat (new after "börja om"), so the question log keeps long chats together. It lives
+  // only in memory: nothing is stored on the device for the log (LEK 9:28, integritetspolicyn).
   const chatIdRef = useRef("")
   const chatId = () => {
-    if (chatIdRef.current) return chatIdRef.current
-    try {
-      chatIdRef.current = window.sessionStorage.getItem(CHAT_ID_KEY) || ""
-    } catch {}
-    if (!chatIdRef.current) {
-      chatIdRef.current = `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`
-      try {
-        window.sessionStorage.setItem(CHAT_ID_KEY, chatIdRef.current)
-      } catch {}
-    }
+    if (!chatIdRef.current) chatIdRef.current = `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`
     return chatIdRef.current
   }
   const sendingRef = useRef(false)
@@ -167,12 +159,18 @@ export function ClubAssistant() {
   useEffect(() => {
     setMessages(readStoredMessages())
     restoredRef.current = true
+    try {
+      window.sessionStorage.removeItem(CHAT_ID_KEY) // left from before the id moved to memory
+    } catch {}
   }, [])
 
   useEffect(() => {
     if (!restoredRef.current || busy) return
     try {
-      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages.filter((m) => !m.error).slice(-30)))
+      const keep = messages.filter((m) => !m.error).slice(-30)
+      // Only a real conversation is kept; nothing is written for visitors who never chat.
+      if (keep.length) window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(keep))
+      else window.sessionStorage.removeItem(STORAGE_KEY)
     } catch {
       // storage unavailable (private mode); the chat still works for this page
     }
@@ -947,6 +945,13 @@ export function ClubAssistant() {
                   className="font-medium text-zinc-500 underline-offset-2 transition-colors hover:text-zinc-800 hover:underline"
                 >
                   Kaldros
+                </a>
+                <span aria-hidden> · </span>
+                <a
+                  href="/integritet#chatten"
+                  className="font-medium text-zinc-500 underline-offset-2 transition-colors hover:text-zinc-800 hover:underline"
+                >
+                  Integritet
                 </a>
               </p>
             </div>

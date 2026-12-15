@@ -126,6 +126,9 @@ export default function Footer() {
           <div className="text-center sm:text-left">
             <p className="text-sm font-semibold text-white/60">© {new Date().getFullYear()} Härnösands HF</p>
             <p className="mt-1 text-xs text-white/30">Org.nr 888000-3713 · Härnösand</p>
+            <a href="/integritet" className="mt-2 inline-flex min-h-[44px] items-center text-xs font-semibold text-white/60 underline-offset-4 transition hover:text-white hover:underline sm:min-h-0">
+              Integritetspolicy
+            </a>
           </div>
           <a
             href="https://www.lyrio.se"

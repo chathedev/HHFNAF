@@ -13,6 +13,7 @@ export async function GET() {
     { url: "/lag", priority: "0.8", changefreq: "weekly" },
     { url: "/matcher", priority: "0.8", changefreq: "daily" },
     { url: "/kontakt", priority: "0.7", changefreq: "monthly" },
+    { url: "/integritet", priority: "0.3", changefreq: "yearly" },
     { url: "/tabeller", priority: "0.7", changefreq: "daily" },
     { url: "/scout", priority: "0.7", changefreq: "daily" },
     { url: "/partners", priority: "0.5", changefreq: "monthly" },

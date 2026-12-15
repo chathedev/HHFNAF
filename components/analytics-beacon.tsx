@@ -1,8 +1,8 @@
 "use client"
 
 // First-party visitor beacon: one pageview per route change + a heartbeat
-// every 30s while the tab is visible. No cookies — a per-tab session id in
-// sessionStorage; the server stores IPs only as a salted daily hash.
+// every 30s while the tab is visible. No cookies and no storage: a per-tab session id in
+// memory; the server stores IPs only as a salted daily hash.
 
 import { apiFetch } from "@/lib/api-client"
 import { useEffect, useRef } from "react"
@@ -11,17 +11,20 @@ import { usePathname } from "next/navigation"
 
 const HEARTBEAT_MS = 30_000
 
+// The id lives only in this tab's memory (nothing is written to the device, so no consent is
+// needed under LEK 9:28, integritetspolicyn 2026-12-15). It survives client-side navigation;
+// a full reload starts a new one. An old "hhf_sid" left from before is removed.
+let sessionId = ""
 const getSessionId = () => {
-  try {
-    let sid = sessionStorage.getItem("hhf_sid")
-    if (!sid) {
-      sid = Math.random().toString(36).slice(2) + Date.now().toString(36)
-      sessionStorage.setItem("hhf_sid", sid)
+  if (!sessionId) {
+    sessionId = Math.random().toString(36).slice(2) + Date.now().toString(36)
+    try {
+      sessionStorage.removeItem("hhf_sid")
+    } catch {
+      // storage blocked: nothing to clean up
     }
-    return sid
-  } catch {
-    return "no-storage"
   }
+  return sessionId
 }
 
 const send = (data: Record<string, unknown>) => {

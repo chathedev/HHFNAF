@@ -314,6 +314,12 @@ export default function KontaktClient({ content }: { content: any }) {
                       </>
                     )}
                   </Button>
+                  <p className="text-xs text-gray-500">
+                    Vi använder dina uppgifter bara för att svara dig.{" "}
+                    <a href="/integritet#kontakt" className="font-medium text-gray-600 underline underline-offset-2 hover:text-gray-900">
+                      Så behandlar vi personuppgifter
+                    </a>
+                  </p>
                 </form>
               </div>
 
